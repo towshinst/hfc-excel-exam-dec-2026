@@ -849,11 +849,7 @@
       const stamp = `HFC_ID=${state.hfcId}|SET=${state.assignedSet}`;
       if (zip.file("docProps/core.xml")) {
         let coreXml = await zip.file("docProps/core.xml").async("string");
-        if (/<dc:description>.*?<\/dc:description>/i.test(coreXml)) {
-          coreXml = coreXml.replace(/<dc:description>.*?<\/dc:description>/i, `<dc:description>${stamp}</dc:description>`);
-        } else {
-          coreXml = coreXml.replace(/<\/cp:coreProperties>/i, `<dc:description>${stamp}</dc:description></cp:coreProperties>`);
-        }
+        coreXml = coreXml.replace("HFC_ID=__PENDING__", `HFC_ID=${state.hfcId}`);
         zip.file("docProps/core.xml", coreXml);
       }
       const outBytes = await zip.generateAsync({ type: "arraybuffer", compression: "DEFLATE" });
@@ -918,7 +914,9 @@
       const ws = wb.Sheets[sn];
       parts.push(`${sn}!${c}${r}=${ws ? normSourceCellJs(ws[c + r]) : ""}`);
     };
-    ["A","B","C"].forEach(c => { for (let r = 5; r <= 11; r++) pushCell("0_PartA_Formulas", c, r); });
+    ["A","B","C"].forEach(c => { for (let r = 5; r <= 10; r++) pushCell("0_PartA_Formulas", c, r); });
+    ["F","G","H","I","J"].forEach(c => { for (let r = 5; r <= 14; r++) pushCell("0_PartA_Formulas", c, r); });
+    ["L","M"].forEach(c => { for (let r = 5; r <= 8; r++) pushCell("0_PartA_Formulas", c, r); });
     ["A","B","C"].forEach(c => { for (let r = 6; r <= 25; r++) pushCell("1_Data_Clean", c, r); });
     ["A","B","C","D"].forEach(c => { for (let r = 6; r <= 19; r++) pushCell("2_TB_Mapping", c, r); });
     ["J","K"].forEach(c => { for (let r = 6; r <= 17; r++) pushCell("2_TB_Mapping", c, r); });
@@ -938,35 +936,12 @@
     let totalFilled = 0;
     let score = 0;
 
-    const wsA = wb.Sheets["0_PartA_Formulas"];
-    let partAFilled = 0;
-    if (wsA) {
-      const norm = v => String(v || "").replace(/[\s\$]+/g, "").toUpperCase();
-      const d5 = norm(wsA["D5"]?.v || (wsA["D5"]?.f ? "=" + wsA["D5"].f : ""));
-      const d6 = norm(wsA["D6"]?.v || (wsA["D6"]?.f ? "=" + wsA["D6"].f : ""));
-      const d7 = norm(wsA["D7"]?.v || (wsA["D7"]?.f ? "=" + wsA["D7"].f : ""));
-      const d8 = norm(wsA["D8"]?.v || (wsA["D8"]?.f ? "=" + wsA["D8"].f : ""));
-      const d9 = norm(wsA["D9"]?.v || (wsA["D9"]?.f ? "=" + wsA["D9"].f : ""));
-      const d10 = norm(wsA["D10"]?.v || (wsA["D10"]?.f ? "=" + wsA["D10"].f : ""));
-      const d11 = norm(wsA["D11"]?.v || (wsA["D11"]?.f ? "=" + wsA["D11"].f : ""));
-      [d5, d6, d7, d8, d9, d10, d11].forEach(x => { if (x) partAFilled++; });
-      totalFilled += partAFilled;
-
-      if (d5.startsWith("=") && d5.includes("SUMIF") && d5.includes('"PAID"')) score += 2;
-      if (d6.startsWith("=") && d6.includes("COUNTIF") && d6.includes("50000")) score += 2;
-      if (d7.startsWith("=") && d7.includes("TRIM(A2)")) score += (d7.includes("PROPER") ? 2 : 1);
-      if (d8.startsWith("=") && (d8.includes("VLOOKUP") || d8.includes("XLOOKUP") || d8.includes("INDEX"))) score += (d8.includes('"UNMAPPED"') ? 3 : 2);
-      if (d9.startsWith("=") && (d9.includes("IFERROR") || d9.includes("D2=0"))) score += 1.5;
-      if (d10.startsWith("=") && d10.includes("OR(") && d10.includes("500000")) score += 1.5;
-      if (d11.startsWith("=") && d11.includes("WEEKDAY") && d11.includes("100000")) score += 3;
-    }
-
     const setInfo = primaryHashes ? primaryHashes[state.assignedSet] : null;
     const setCells = setInfo ? setInfo.cells : null;
-    const partBSheets = ["1_Data_Clean", "2_TB_Mapping", "3_Aging_TDS", "4_Recon_Challenge"];
-    const sheetDoneMap = { "0_PartA_Formulas": partAFilled > 0 };
+    const allSheets = ["0_PartA_Formulas", "1_Data_Clean", "2_TB_Mapping", "3_Aging_TDS", "4_Recon_Challenge"];
+    const sheetDoneMap = {};
 
-    for (const sname of partBSheets) {
+    for (const sname of allSheets) {
       const ws = wb.Sheets[sname];
       let sFilled = 0;
       if (ws && setCells && setCells[sname]) {
