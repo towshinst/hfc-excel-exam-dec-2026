@@ -575,6 +575,7 @@
       <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border); font-size:0.84rem;">
         <strong>Public Board Columns:</strong>
         <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="cfgScore" checked onchange="saveBoardConfig()"> Primary Mark (/100)</label>
+        <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="cfgDraftMark" checked onchange="saveBoardConfig()"> Show Draft Mark After Submit</label>
         <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="cfgCheat" checked onchange="saveBoardConfig()"> Cheat / AI Remarks</label>
         <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="cfgIp" onchange="saveBoardConfig()"> IP Address</label>
         <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="cfgDevice" onchange="saveBoardConfig()"> Device</label>
@@ -611,7 +612,7 @@
   let serverOffsetMs = 0;
   let adminCreds = null;
   let boardData = [];
-  let boardConfig = { showScore: true, showCheat: true, showIp: false, showDevice: false, showModBy: false };
+  let boardConfig = { showScore: true, showDraftMark: true, showCheat: true, showIp: false, showDevice: false, showModBy: false };
   let clientIp = "N/A";
   fetch("https://api.ipify.org?format=json").then(r => r.json()).then(d => { if (d.ip) clientIp = d.ip; }).catch(() => {});
 
@@ -636,6 +637,7 @@
   }
 
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  fetch("./sets/primary_hashes.json").then(r => r.ok ? r.json() : null).then(d => { primaryHashes = d; }).catch(() => {});
 
   function switchTab(tab) {
     document.getElementById("tabOverview").classList.toggle("active", tab === "overview");
@@ -1158,6 +1160,14 @@
         document.getElementById("primaryBadge").textContent = "Review";
         document.getElementById("primaryBadge").className = "pill-tag safety";
         document.getElementById("primaryNote").textContent = "Uploaded. Flagged for admin review.";
+      } else if (boardConfig.showDraftMark) {
+        scoreEl.textContent = `${primary.primaryScore.toFixed(2)} / 100.00`;
+        document.getElementById("primaryFill").style.width = `${Math.min(100, primary.primaryScore)}%`;
+        document.getElementById("primaryBadge").textContent = "Draft Mark";
+        document.getElementById("primaryBadge").className = "pill-tag live";
+        document.getElementById("primaryNote").textContent =
+          `Draft / Provisional mark (${primary.sheetsDone} sheets). Final marks may change after full review.`;
+        launchConfetti();
       } else {
         scoreEl.textContent = "Uploaded";
         document.getElementById("primaryFill").style.width = "100%";
@@ -1285,6 +1295,7 @@
           boardConfig = data.boardConfig;
           const s = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
           s("cfgScore", boardConfig.showScore);
+          s("cfgDraftMark", boardConfig.showDraftMark !== false);
           s("cfgCheat", boardConfig.showCheat);
           s("cfgIp", boardConfig.showIp);
           s("cfgDevice", boardConfig.showDevice);
@@ -1394,6 +1405,7 @@
     if (!adminCreds) return;
     const newCfg = {
       showScore: document.getElementById("cfgScore").checked,
+      showDraftMark: document.getElementById("cfgDraftMark").checked,
       showCheat: document.getElementById("cfgCheat").checked,
       showIp: document.getElementById("cfgIp").checked,
       showDevice: document.getElementById("cfgDevice").checked,
