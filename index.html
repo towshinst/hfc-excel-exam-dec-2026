@@ -334,7 +334,7 @@
         </div>
         <div class="hero-chips">
           <span class="hero-chip">30 Min + 5 Min Safety</span>
-          <span class="hero-chip">60.00 Marks Total</span>
+          <span class="hero-chip">100.00 Marks (Weighted)</span>
           <span class="hero-chip">15 Randomized Sets</span>
         </div>
       </div>
@@ -442,7 +442,7 @@
           <h2 class="card-title">Primary Marking</h2>
           <span id="primaryBadge" class="pill-tag">Pending Upload</span>
         </div>
-        <div id="primaryScoreBig" class="timer-big">-- / 60.00</div>
+        <div id="primaryScoreBig" class="timer-big">-- / 100.00</div>
         <div class="hatched-bar">
           <div id="primaryFill" class="hatched-fill" style="width: 0%;"></div>
         </div>
@@ -471,12 +471,14 @@
 
         <div class="table-wrap">
           <table class="board-table">
-            <thead>
+            <thead id="boardHead">
               <tr>
                 <th>HFC ID</th>
                 <th>Name</th>
                 <th>Set</th>
                 <th>Time Running</th>
+                <th>Sheets</th>
+                <th>Mark (/100)</th>
                 <th>Submit Status</th>
                 <th>Cheat / AI Log</th>
               </tr>
@@ -494,29 +496,29 @@
         </div>
 
         <div id="taskList">
-          <div class="task-item" data-sheet="0_PartA_Formulas">
-            <div><div class="task-name">0_PartA_Formulas</div><div class="task-sub">6 Formula Scenarios (15.00 Marks)</div></div>
-            <div class="task-check"></div>
+          <div class="task-item" data-sheet="0_PartA_Formulas" data-max="15">
+            <div><div class="task-name">0_PartA_Formulas</div><div class="task-sub">6 Formula Scenarios (15.00)</div></div>
+            <div style="display:flex; align-items:center; gap:8px;"><span class="mono muted sheet-score"></span><div class="task-check"></div></div>
           </div>
-          <div class="task-item" data-sheet="1_Data_Clean">
-            <div><div class="task-name">1_Data_Clean</div><div class="task-sub">Voucher Export Cleanup (7.00 Marks)</div></div>
-            <div class="task-check"></div>
+          <div class="task-item" data-sheet="1_Data_Clean" data-max="7">
+            <div><div class="task-name">1_Data_Clean</div><div class="task-sub">Voucher Export Cleanup (7.00)</div></div>
+            <div style="display:flex; align-items:center; gap:8px;"><span class="mono muted sheet-score"></span><div class="task-check"></div></div>
           </div>
-          <div class="task-item" data-sheet="2_TB_Mapping">
-            <div><div class="task-name">2_TB_Mapping</div><div class="task-sub">Trial Balance &amp; Variance (10.00 Marks)</div></div>
-            <div class="task-check"></div>
+          <div class="task-item" data-sheet="2_TB_Mapping" data-max="10">
+            <div><div class="task-name">2_TB_Mapping</div><div class="task-sub">Trial Balance &amp; Variance (10.00)</div></div>
+            <div style="display:flex; align-items:center; gap:8px;"><span class="mono muted sheet-score"></span><div class="task-check"></div></div>
           </div>
-          <div class="task-item" data-sheet="3_Aging_TDS">
-            <div><div class="task-name">3_Aging_TDS</div><div class="task-sub">Aging &amp; TDS Compliance (10.00 Marks)</div></div>
-            <div class="task-check"></div>
+          <div class="task-item" data-sheet="3_Aging_TDS" data-max="10">
+            <div><div class="task-name">3_Aging_TDS</div><div class="task-sub">Aging &amp; TDS Compliance (10.00)</div></div>
+            <div style="display:flex; align-items:center; gap:8px;"><span class="mono muted sheet-score"></span><div class="task-check"></div></div>
           </div>
-          <div class="task-item" data-sheet="4_Recon_Challenge">
-            <div><div class="task-name">4_Recon_Challenge</div><div class="task-sub">Bank Recon &amp; Weekend Test (8.00 Marks)</div></div>
-            <div class="task-check"></div>
+          <div class="task-item" data-sheet="4_Recon_Challenge" data-max="8">
+            <div><div class="task-name">4_Recon_Challenge</div><div class="task-sub">Bank Recon &amp; Weekend Test (8.00)</div></div>
+            <div style="display:flex; align-items:center; gap:8px;"><span class="mono muted sheet-score"></span><div class="task-check"></div></div>
           </div>
-          <div class="task-item" data-sheet="5_Payroll_Schedule">
-            <div><div class="task-name">5_Payroll_Schedule</div><div class="task-sub">Payroll &amp; Overtime (10.00 Marks)</div></div>
-            <div class="task-check"></div>
+          <div class="task-item" data-sheet="5_Payroll_Schedule" data-max="10">
+            <div><div class="task-name">5_Payroll_Schedule</div><div class="task-sub">Payroll &amp; Overtime (10.00)</div></div>
+            <div style="display:flex; align-items:center; gap:8px;"><span class="mono muted sheet-score"></span><div class="task-check"></div></div>
           </div>
         </div>
 
@@ -570,6 +572,14 @@
         <button id="btnClosePortal" class="btn" style="width:auto; background:#b91c1c;" onclick="adminPortalGate('closePortal')" disabled>Close Final Submission</button>
         <button class="pill-btn" onclick="adminClearAll()" style="color:#b91c1c; border-color:#fecaca;">Reset All Sessions</button>
       </div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border); font-size:0.84rem;">
+        <strong>Public Board Columns:</strong>
+        <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="cfgScore" checked onchange="saveBoardConfig()"> Primary Mark (/100)</label>
+        <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="cfgCheat" checked onchange="saveBoardConfig()"> Cheat / AI Remarks</label>
+        <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="cfgIp" onchange="saveBoardConfig()"> IP Address</label>
+        <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="cfgDevice" onchange="saveBoardConfig()"> Device</label>
+        <label style="display:inline-flex; align-items:center; gap:5px; margin:0;"><input type="checkbox" id="cfgModBy" onchange="saveBoardConfig()"> Last Modified By</label>
+      </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
         <input id="admNewId" type="text" inputmode="numeric" placeholder="Numeric ID (e.g. 244)" oninput="this.value=this.value.replace(/\D/g,'')" style="flex:1; min-width:150px;" />
         <input id="admNewName" type="text" placeholder="Full Name (optional if in roster)" style="flex:2; min-width:180px;" />
@@ -588,19 +598,21 @@
 </main>
 
 <script>
-  const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbygXtVr-6X8cHlwdEJluuO-2NliC534E10MC2nevvmzp15PCRjCxbScWEWotX32_twCGQ/exec";
   const SETS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"];
   const EXAM_MIN = 30;
   const SAFETY_MIN = 5;
   const STORAGE_KEY = "hfc_exam_session_v2";
-
   let state = { hfcId: "", name: "", email: "", assignedSet: "A", startEpochMs: 0, timerHandle: null, started: false };
+
   let lookupVerified = false;
   let primaryHashes = null;
   let boardFilter = "ALL";
   let serverOffsetMs = 0;
   let adminCreds = null;
   let boardData = [];
+  let boardConfig = { showScore: true, showCheat: true, showIp: false, showDevice: false, showModBy: false };
+  let clientIp = "N/A";
+  fetch("https://api.ipify.org?format=json").then(r => r.json()).then(d => { if (d.ip) clientIp = d.ip; }).catch(() => {});
 
   function isDemoMode() {
     return !GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("PASTE_YOUR_APPS_SCRIPT");
@@ -785,15 +797,25 @@
       document.getElementById("activeSessionBox").classList.remove("hidden");
       document.getElementById("setBadge").textContent = "Set " + state.assignedSet;
       document.getElementById("setBadge").className = "pill-tag live";
-      document.getElementById("submitBtn").disabled = false;
 
       const targetFile = `${sanitizeFilename(state.hfcId)}_${sanitizeFilename(state.name)}_Set${state.assignedSet}.xlsx`;
       document.getElementById("candidateMeta").innerHTML =
         `<strong>${state.name}</strong> (ID: ${state.hfcId})<br>Target File: <code class="mono">${targetFile}</code>`;
 
-      startTimer();
+      if (data.alreadySubmitted) {
+        clearInterval(state.timerHandle);
+        document.getElementById("timerDisplay").textContent = "Submitted";
+        document.getElementById("timerPhase").textContent = "Completed";
+        document.getElementById("timerPhase").className = "pill-tag live";
+        document.getElementById("timerSub").textContent = "Exam already submitted. Timer stopped.";
+        document.getElementById("submitBtn").disabled = true;
+        document.getElementById("submitBtn").textContent = "Already Submitted";
+      } else {
+        document.getElementById("submitBtn").disabled = false;
+        startTimer();
+      }
       await refreshBoard();
-      showToast(`Assigned Set ${state.assignedSet}. Timer started.`);
+      showToast(data.alreadySubmitted ? "Session resumed (Already Submitted)." : `Assigned Set ${state.assignedSet}. Timer started.`);
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
@@ -947,10 +969,12 @@
     const setCells = setInfo ? setInfo.cells : null;
     const allSheets = ["0_PartA_Formulas", "1_Data_Clean", "2_TB_Mapping", "3_Aging_TDS", "4_Recon_Challenge", "5_Payroll_Schedule"];
     const sheetDoneMap = {};
+    const sheetScoreMap = {};
 
     for (const sname of allSheets) {
       const ws = wb.Sheets[sname];
       let sFilled = 0;
+      let sScore = 0;
       if (ws && setCells && setCells[sname]) {
         for (const [coord, rule] of Object.entries(setCells[sname])) {
           const cell = ws[coord];
@@ -962,34 +986,46 @@
               ? Number(cell.v).toFixed(2)
               : String(cell.v).trim().toLowerCase();
             const h = await sha256Hex(`${state.assignedSet}|${sname}|${coord}|${normVal}`, 16);
-            if (h === rule.h) score += hasFormula ? rule.p : rule.p * 0.5;
+            if (h === rule.h) {
+              const pts = hasFormula ? rule.p : rule.p * 0.5;
+              score += pts;
+              sScore += pts;
+            }
           }
         }
       }
       totalFilled += sFilled;
       sheetDoneMap[sname] = sFilled > 0;
+      sheetScoreMap[sname] = Number(sScore.toFixed(2));
     }
 
     document.querySelectorAll("#taskList .task-item").forEach(el => {
       const s = el.getAttribute("data-sheet");
+      const maxPts = Number(el.getAttribute("data-max") || 0);
       const done = Boolean(sheetDoneMap[s]);
       el.classList.toggle("done", done);
       el.querySelector(".task-check").textContent = done ? "✓" : "";
+      const scEl = el.querySelector(".sheet-score");
+      if (scEl) scEl.textContent = done ? `${(sheetScoreMap[s] || 0).toFixed(2)} / ${maxPts.toFixed(2)}` : "";
       if (done) completedSheets++;
     });
     document.getElementById("sheetCountTag").textContent = `${completedSheets} / 6 Sheets`;
 
-    return { primaryScore: Number(score.toFixed(2)), filledCells: totalFilled };
+    const weighted100 = Number(((score / 60.0) * 100.0).toFixed(2));
+    return { primaryScore: weighted100, rawScore60: Number(score.toFixed(2)), filledCells: totalFilled, sheetsDone: `${completedSheets}/6` };
   }
 
   async function inspectCheatAndAI(buf) {
     const logs = [];
     let ownerId = "";
     let isFraud = false;
+    let lastModBy = "N/A";
     try {
       const zip = await JSZip.loadAsync(buf);
       if (zip.file("docProps/core.xml")) {
         const coreXml = await zip.file("docProps/core.xml").async("string");
+        const mMod = coreXml.match(/<cp:lastModifiedBy>(.*?)<\/cp:lastModifiedBy>/i);
+        if (mMod && mMod[1]) lastModBy = mMod[1].trim();
         const mId = coreXml.match(/HFC_ID=([^|<]+)/i);
         if (mId) {
           ownerId = mId[1].trim();
@@ -1035,6 +1071,7 @@
     } catch (_) {}
     return {
       isFraud,
+      lastModBy,
       fraudReason: isFraud ? `EXPELLED (Used ${ownerId}'s sheet)` : "",
       cheatLog: logs.length ? logs.join(" | ") : "Clean"
     };
@@ -1086,6 +1123,7 @@
       const b64 = await fileToBase64(file);
       const renamedFile = `${sanitizeFilename(state.hfcId)}_${sanitizeFilename(state.name)}_Set${state.assignedSet}.xlsx`;
 
+      const deviceInfo = `${navigator.platform || "Unknown"} / ${(navigator.userAgent.match(/(Chrome|Edg|Firefox|Safari)\/[\d.]+/) || ["Browser"])[0]}`;
       const resData = await postWithRetry({
         action: "submitExam",
         hfcId: state.hfcId,
@@ -1095,13 +1133,22 @@
         fileName: renamedFile,
         fileBase64: b64,
         primaryScore: primary.primaryScore,
+        sheetsDone: primary.sheetsDone,
         filledCells: primary.filledCells,
         fraudFlag: audit.fraudReason,
-        cheatLog: audit.cheatLog
+        cheatLog: audit.cheatLog,
+        ipAddr: clientIp,
+        deviceInfo: deviceInfo,
+        lastModBy: audit.lastModBy
       });
       if (resData.status !== "ok") throw new Error(resData.message || "Submission failed.");
 
       clearInterval(state.timerHandle);
+      document.getElementById("timerDisplay").textContent = "Submitted";
+      document.getElementById("timerPhase").textContent = "Completed";
+      document.getElementById("timerPhase").className = "pill-tag live";
+      document.getElementById("timerSub").textContent = `Finished in ${resData.elapsedMin} mins.`;
+
       const scoreEl = document.getElementById("primaryScoreBig");
       scoreEl.classList.remove("pop-in");
       void scoreEl.offsetWidth;
@@ -1114,19 +1161,19 @@
         document.getElementById("primaryBadge").className = "pill-tag expired";
         document.getElementById("primaryNote").textContent = `Marked as ${audit.cheatLog}.`;
       } else {
-        scoreEl.textContent = `${primary.primaryScore.toFixed(2)} / 60.00`;
-        document.getElementById("primaryFill").style.width = `${Math.min(100, (primary.primaryScore / 60) * 100)}%`;
+        scoreEl.textContent = `${primary.primaryScore.toFixed(2)} / 100.00`;
+        document.getElementById("primaryFill").style.width = `${Math.min(100, primary.primaryScore)}%`;
         document.getElementById("primaryBadge").textContent = audit.cheatLog === "Clean" ? "Provisional" : "Flagged";
         document.getElementById("primaryBadge").className = audit.cheatLog === "Clean" ? "pill-tag live" : "pill-tag safety";
         document.getElementById("primaryNote").textContent =
-          `Provisional score (${primary.filledCells} cells, Log: ${audit.cheatLog}). NOT FINAL: Final marks will be shared after checking timely submission, negative marking deductions, cleanliness, and formula knowledge.`;
+          `Provisional score (${primary.sheetsDone} sheets, Log: ${audit.cheatLog}). NOT FINAL: Final marks will be shared after checking timely submission, negative marking deductions, cleanliness, and formula knowledge.`;
         if (audit.cheatLog === "Clean") launchConfetti();
       }
 
       btn.classList.remove("shimmer-loading");
       btn.textContent = "Submitted";
       await refreshBoard();
-      showToast(audit.isFraud ? audit.fraudReason : `Submitted! Primary Mark: ${primary.primaryScore.toFixed(2)} / 60.00`);
+      showToast(audit.isFraud ? audit.fraudReason : `Submitted! Primary Mark: ${primary.primaryScore.toFixed(2)} / 100.00`);
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
@@ -1166,9 +1213,22 @@
       return true;
     });
 
+    const thead = document.getElementById("boardHead");
+    if (thead) {
+      thead.innerHTML = `<tr>
+        <th>HFC ID</th><th>Name</th><th>Set</th><th>Time Running</th><th>Sheets</th>
+        ${boardConfig.showScore ? "<th>Mark (/100)</th>" : ""}
+        <th>Submit Status</th>
+        ${boardConfig.showCheat ? "<th>Cheat / AI Log</th>" : ""}
+        ${boardConfig.showIp ? "<th>IP Address</th>" : ""}
+        ${boardConfig.showDevice ? "<th>Device</th>" : ""}
+        ${boardConfig.showModBy ? "<th>Last Mod By</th>" : ""}
+      </tr>`;
+    }
+
     const tbody = document.getElementById("boardBody");
     if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center; padding:20px;">No candidates yet.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="11" class="muted" style="text-align:center; padding:20px;">No candidates yet.</td></tr>`;
       return;
     }
 
@@ -1198,14 +1258,20 @@
         else if (mins > EXAM_MIN) statusHtml = `<span class="status-pill st-safety">Safety Cutoff</span>`;
         else statusHtml = `<span class="status-pill st-running">Running</span>`;
       }
+      const markCell = c.submitted && c.primaryScore != null ? `${Number(c.primaryScore).toFixed(2)}` : "-";
       return `
         <tr>
           <td class="mono"><strong>${c.hfcId}</strong></td>
           <td>${c.name}</td>
           <td class="mono">Set ${c.assignedSet}</td>
           <td class="mono">${timeText}</td>
+          <td class="mono">${c.sheetsDone || "-"}</td>
+          ${boardConfig.showScore ? `<td class="mono"><strong>${markCell}</strong></td>` : ""}
           <td>${statusHtml}</td>
-          <td>${logHtml}</td>
+          ${boardConfig.showCheat ? `<td>${logHtml}</td>` : ""}
+          ${boardConfig.showIp ? `<td class="mono">${c.ipAddr || "-"}</td>` : ""}
+          ${boardConfig.showDevice ? `<td class="muted">${c.deviceInfo || "-"}</td>` : ""}
+          ${boardConfig.showModBy ? `<td class="muted">${c.lastModBy || "-"}</td>` : ""}
         </tr>`;
     }).join("");
   }
@@ -1217,6 +1283,15 @@
       if (data.status === "ok" && Array.isArray(data.candidates)) {
         serverOffsetMs = (data.serverNowMs || Date.now()) - Date.now();
         boardData = data.candidates;
+        if (data.boardConfig) {
+          boardConfig = data.boardConfig;
+          const s = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+          s("cfgScore", boardConfig.showScore);
+          s("cfgCheat", boardConfig.showCheat);
+          s("cfgIp", boardConfig.showIp);
+          s("cfgDevice", boardConfig.showDevice);
+          s("cfgModBy", boardConfig.showModBy);
+        }
         const pStatus = data.portalStatus || "CLOSED";
         const heroState = document.getElementById("heroPortalState");
         if (heroState) {
@@ -1315,6 +1390,24 @@
       ? "Assessment Portal OPENED."
       : (subAction === "pausePortal" ? "Assessment PAUSED. You can now Close Final Submission." : "Final Submissions CLOSED.");
     showToast(msg);
+  }
+
+  async function saveBoardConfig() {
+    if (!adminCreds) return;
+    const newCfg = {
+      showScore: document.getElementById("cfgScore").checked,
+      showCheat: document.getElementById("cfgCheat").checked,
+      showIp: document.getElementById("cfgIp").checked,
+      showDevice: document.getElementById("cfgDevice").checked,
+      showModBy: document.getElementById("cfgModBy").checked
+    };
+    boardConfig = newCfg;
+    renderBoard();
+    const res = await postWithRetry({
+      action: "adminAction", subAction: "saveBoardConfig", boardConfig: newCfg,
+      adminUser: adminCreds.u, adminPass: adminCreds.p
+    });
+    if (res.status === "ok") showToast("Board column visibility saved.");
   }
 
   async function adminClearAll() {
