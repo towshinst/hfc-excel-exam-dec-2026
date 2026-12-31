@@ -25,7 +25,7 @@
       --danger: #b91c1c;
       --radius: 20px;
       --shadow-card: 0 2px 10px rgba(17, 24, 39, 0.04), 0 1px 3px rgba(17, 24, 39, 0.03);
-      --shadow-hover: 0 14px 30px -8px rgba(17, 24, 39, 0.09);
+      --shadow-hover: 0 16px 32px -8px rgba(17, 24, 39, 0.1);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -48,7 +48,6 @@
 
     .mono { font-family: 'JetBrains Mono', Consolas, monospace; }
 
-    /* HERO BANNER (Inspired by Reference Screenshot) */
     .hero {
       position: relative;
       background:
@@ -65,38 +64,22 @@
       padding: 20px 28px 0;
     }
 
-    .hero-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-    }
+    .hero-inner { max-width: 1320px; margin: 0 auto; }
 
     .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      gap: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px; gap: 16px;
     }
 
     .logo-pill {
-      display: inline-flex;
-      align-items: center;
+      display: inline-flex; align-items: center;
       background: rgba(255, 255, 255, 0.96);
-      padding: 6px 14px;
-      border-radius: 12px;
+      padding: 6px 14px; border-radius: 12px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
-    .logo-pill img {
-      height: 30px;
-      width: auto;
-      display: block;
-    }
+    .logo-pill img { height: 30px; width: auto; display: block; }
 
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .hero-actions { display: flex; align-items: center; gap: 10px; }
     .icon-btn {
       width: 38px; height: 38px; border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -108,20 +91,22 @@
     .icon-btn:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
 
     .hero-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding-bottom: 26px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 24px; padding-bottom: 26px;
     }
 
     .hero-date { font-size: 0.82rem; color: rgba(255, 255, 255, 0.72); margin-bottom: 4px; }
+    .reveal-wrap { overflow: hidden; }
     .hero-title {
       margin: 0 0 14px;
       font-size: clamp(1.55rem, 2.8vw, 2.25rem);
       font-weight: 500;
       color: #ffffff;
+      animation: textReveal 420ms var(--ease-out) both;
+    }
+    @keyframes textReveal {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -134,11 +119,7 @@
       backdrop-filter: blur(8px);
     }
 
-    .hero-kpis {
-      display: flex;
-      gap: 32px;
-      align-items: flex-end;
-    }
+    .hero-kpis { display: flex; gap: 32px; align-items: flex-end; }
     .hero-kpi { text-align: left; }
     .kpi-top { display: flex; align-items: flex-start; gap: 6px; }
     .kpi-big { font-size: 2.35rem; font-weight: 500; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums; }
@@ -149,64 +130,39 @@
     }
     .kpi-sub { font-size: 0.78rem; color: rgba(255, 255, 255, 0.75); margin-top: 4px; }
 
-    /* Folder Tabs */
-    .hero-tabs {
-      display: flex;
-      gap: 6px;
-    }
+    .hero-tabs { display: flex; gap: 6px; }
     .hero-tab {
-      border: none;
-      background: transparent;
+      border: none; background: transparent;
       color: rgba(255, 255, 255, 0.78);
-      padding: 10px 20px;
-      border-radius: 12px 12px 0 0;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 10px 20px; border-radius: 12px 12px 0 0;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
       transition: all 180ms ease;
     }
     .hero-tab:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
-    .hero-tab.active {
-      background: var(--canvas);
-      color: var(--ink);
-    }
+    .hero-tab.active { background: var(--canvas); color: var(--ink); }
 
-    /* MAIN BENTO CONTAINER */
-    .container {
-      max-width: 1320px;
-      margin: 22px auto 64px;
-      padding: 0 24px;
-    }
+    .container { max-width: 1320px; margin: 22px auto 64px; padding: 0 24px; }
 
     .bento-row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 18px; margin-bottom: 18px;
     }
     .bento-row-2 {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 18px;
-      align-items: start;
+      display: grid; grid-template-columns: 1.65fr 1fr;
+      gap: 18px; align-items: start;
     }
     @media (max-width: 1080px) {
-      .bento-row-3 { grid-template-columns: 1fr; }
-      .bento-row-2 { grid-template-columns: 1fr; }
+      .bento-row-3, .bento-row-2 { grid-template-columns: 1fr; }
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
       box-shadow: var(--shadow-card);
-      transition: transform 220ms var(--ease-out), box-shadow 220ms ease;
+      transition: transform 180ms var(--ease-out), box-shadow 220ms ease;
+      transform-style: preserve-3d;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
-    }
+    .card:hover { box-shadow: var(--shadow-hover); }
 
     .card-head {
       display: flex; justify-content: space-between; align-items: center;
@@ -222,9 +178,8 @@
     .pill-tag.safety { background: #fef3c7; color: #b45309; }
     .pill-tag.expired { background: #fee2e2; color: #b91c1c; }
 
-    /* Inputs & Buttons */
     label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    input[type="text"], input[type="file"] {
+    input[type="text"], input[type="email"], input[type="password"], input[type="file"] {
       width: 100%; padding: 10px 12px;
       border: 1px solid #d1d5db; border-radius: 12px;
       font-size: 0.9rem; font-family: inherit; background: #f9fafb; color: var(--ink);
@@ -247,22 +202,27 @@
     .btn-emerald { background: var(--emerald); }
     .btn-emerald:hover:not(:disabled) { background: #2f6112; }
 
-    /* Timer Card */
+    .shimmer-loading {
+      background: linear-gradient(90deg, #15350c 25%, #3f7d19 50%, #15350c 75%) !important;
+      background-size: 200% 100% !important;
+      animation: shimmer 1.2s infinite linear;
+    }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
     .timer-big {
       font-size: 2.4rem; font-weight: 600; color: var(--ink);
       font-variant-numeric: tabular-nums; line-height: 1.1;
     }
+    .pop-in { animation: popIn 350ms var(--spring) both; }
+    @keyframes popIn {
+      from { transform: scale(0.75) translateY(6px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
     .hatched-bar {
       height: 22px; border-radius: 8px; overflow: hidden;
-      background: repeating-linear-gradient(
-        -45deg,
-        #f3f4f6,
-        #f3f4f6 6px,
-        #e5e7eb 6px,
-        #e5e7eb 12px
-      );
-      border: 1px solid var(--border);
-      margin: 14px 0 10px;
+      background: repeating-linear-gradient(-45deg, #f3f4f6, #f3f4f6 6px, #e5e7eb 6px, #e5e7eb 12px);
+      border: 1px solid var(--border); margin: 14px 0 10px;
     }
     .hatched-fill {
       height: 100%;
@@ -270,21 +230,21 @@
       transition: width 350ms var(--ease-out);
     }
 
-    /* Candidate Table */
     .board-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
     .board-search { flex: 1; min-width: 180px; }
     .filter-pills { display: flex; gap: 6px; }
     .pill-btn {
       border: 1px solid var(--border); background: #fff; color: var(--muted);
       padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      transition: all 150ms ease;
     }
     .pill-btn.active { background: var(--forest); color: #fff; border-color: var(--forest); }
 
-    .table-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--border); border-radius: 14px; }
-    table.board-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .table-wrap { max-height: 440px; overflow: auto; border: 1px solid var(--border); border-radius: 14px; }
+    table.board-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     table.board-table th {
       position: sticky; top: 0; background: #f9fafb; z-index: 2;
-      text-align: left; padding: 10px 12px; font-size: 0.73rem; font-weight: 700;
+      text-align: left; padding: 10px 12px; font-size: 0.72rem; font-weight: 700;
       color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
       border-bottom: 1px solid var(--border);
     }
@@ -293,7 +253,7 @@
 
     .status-pill {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 600;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
     }
     .st-running { background: #eff6ff; color: #1d4ed8; }
     .st-safety { background: #fef3c7; color: #b45309; }
@@ -301,11 +261,10 @@
     .st-late { background: #ffedd5; color: #c2410c; }
     .st-expired { background: #fee2e2; color: #b91c1c; }
 
-    /* Checklist Card */
     .task-item {
       display: flex; align-items: center; justify-content: space-between;
       padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
-      margin-bottom: 8px; background: #fafafa;
+      margin-bottom: 8px; background: #fafafa; transition: all 200ms ease;
     }
     .task-item.done { background: #f0fdf4; border-color: #bbf7d0; }
     .task-name { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
@@ -313,9 +272,9 @@
     .task-check {
       width: 22px; height: 22px; border-radius: 50%;
       border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; color: #fff;
+      font-size: 0.75rem; color: #fff; transition: all 200ms var(--spring);
     }
-    .task-item.done .task-check { background: var(--ok); border-color: var(--ok); }
+    .task-item.done .task-check { background: var(--ok); border-color: var(--ok); transform: scale(1.08); }
 
     .banner { padding: 10px 13px; border-radius: 12px; font-size: 0.84rem; margin-bottom: 12px; }
     .banner.warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
@@ -324,7 +283,6 @@
     .hidden { display: none !important; }
     .muted { color: var(--muted); font-size: 0.84rem; }
 
-    /* Animations */
     .shake { animation: errorShake 380ms ease-in-out; }
     @keyframes errorShake {
       0%, 100% { transform: translateX(0); }
@@ -336,6 +294,18 @@
       position: fixed; bottom: 22px; right: 22px; z-index: 100;
       background: var(--forest); color: #fff; padding: 10px 16px; border-radius: 12px;
       font-size: 0.85rem; box-shadow: var(--shadow-hover);
+      animation: toastIn 220ms var(--ease-out) both;
+    }
+    @keyframes toastIn { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .confetti-piece {
+      position: fixed; top: -10px; width: 8px; height: 8px; z-index: 99;
+      pointer-events: none; border-radius: 2px;
+      animation: confettiFall 1.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(95vh) rotate(540deg); opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -351,18 +321,21 @@
         <img src="./assets/hfc-logo.png" alt="Hussain Farhad & Co., Chartered Accountants" />
       </div>
       <div class="hero-actions">
+        <span id="heroPortalState" class="pill-tag">Portal: Checking...</span>
         <button class="icon-btn" title="Exam Rules" onclick="switchTab('rules')">?</button>
       </div>
     </div>
 
     <div class="hero-main">
       <div>
-        <div id="heroDate" class="hero-date">Hussain Farhad &amp; Co. (HFC) | Chartered Accountants</div>
-        <h1 id="heroGreeting" class="hero-title">Excel Evaluation Exam, Dec 2026</h1>
+        <div class="hero-date">Hussain Farhad &amp; Co. (HFC) | Chartered Accountants</div>
+        <div class="reveal-wrap">
+          <h1 class="hero-title">Excel Evaluation Exam, Dec 2026</h1>
+        </div>
         <div class="hero-chips">
           <span class="hero-chip">30 Min + 5 Min Safety</span>
-          <span class="hero-chip">50 Marks Total</span>
-          <span class="hero-chip">Dhaka &amp; Chattogram</span>
+          <span class="hero-chip">50.00 Marks Total</span>
+          <span class="hero-chip">15 Randomized Sets</span>
         </div>
       </div>
 
@@ -401,15 +374,14 @@
 
 <main class="container">
   <div id="demoBanner" class="banner warn hidden">
-    <strong>Preview Mode:</strong> Apps Script Web App URL is not configured yet. Local Set download, SheetJS Primary Marking, and demo live board are active.
+    <strong>Preview Mode:</strong> Apps Script Web App URL is not configured yet.
   </div>
 
   <!-- TAB 1: OVERVIEW & EXAM -->
   <div id="viewOverview">
-    <!-- BENTO ROW 1: 3 CARDS -->
     <div class="bento-row-3">
       <!-- CARD 1: CHECK-IN / DOWNLOAD -->
-      <section id="sessionCard" class="card">
+      <section id="sessionCard" class="card tilt-card">
         <div class="card-head">
           <h2 class="card-title">Candidate Session</h2>
           <span id="setBadge" class="pill-tag">Not Started</span>
@@ -417,15 +389,30 @@
 
         <div id="checkinForm">
           <div style="margin-bottom:10px;">
-            <label for="hfcId">HFC ID</label>
-            <input id="hfcId" type="text" placeholder="e.g. HFC-1024" autocomplete="off" />
+            <label for="hfcId">Numeric HFC / Org ID (Numbers Only)</label>
+            <div style="display:flex; gap:8px;">
+              <input id="hfcId" type="text" inputmode="numeric" placeholder="e.g. 244 or 604" autocomplete="off"
+                     oninput="this.value=this.value.replace(/\D/g,''); resetLookupState();" />
+              <button id="lookupBtn" class="btn" style="width:auto; padding:10px 14px;" onclick="lookupEmployeeId()">Find</button>
+            </div>
           </div>
-          <div style="margin-bottom:12px;">
-            <label for="fullName">Full Name</label>
-            <input id="fullName" type="text" placeholder="e.g. Tanvir Ahmed" autocomplete="off" />
+
+          <div id="foundBox" class="banner success hidden" style="margin-bottom:10px;"></div>
+
+          <div id="manualFields" class="hidden">
+            <div class="banner warn" style="margin-bottom:10px;">ID not found in roster. Please enter your Full Name and Email Address.</div>
+            <div style="margin-bottom:8px;">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="off" />
+            </div>
+            <div style="margin-bottom:10px;">
+              <label for="candEmail">Email Address</label>
+              <input id="candEmail" type="email" placeholder="name@hfc-bd.com" autocomplete="off" />
+            </div>
           </div>
+
           <div id="checkinError" class="banner error hidden"></div>
-          <button id="startBtn" class="btn btn-emerald" onclick="startExam()">Start Exam &amp; Assign Set</button>
+          <button id="startBtn" class="btn btn-emerald hidden" onclick="startExam()">Start Exam &amp; Assign Set</button>
         </div>
 
         <div id="activeSessionBox" class="hidden">
@@ -436,7 +423,7 @@
       </section>
 
       <!-- CARD 2: TIME TRACKING -->
-      <section class="card">
+      <section class="card tilt-card">
         <div class="card-head">
           <h2 class="card-title">Time Tracking</h2>
           <span id="timerPhase" class="pill-tag">30:00 + 05:00</span>
@@ -449,21 +436,22 @@
         </svg>
       </section>
 
-      <!-- CARD 3: PROGRESS & PRIMARY MARKING -->
-      <section class="card">
+      <!-- CARD 3: PRIMARY MARKING -->
+      <section class="card tilt-card">
         <div class="card-head">
           <h2 class="card-title">Primary Marking</h2>
           <span id="primaryBadge" class="pill-tag">Pending Upload</span>
         </div>
-        <div id="primaryScoreBig" class="timer-big">-- / 50</div>
+        <div id="primaryScoreBig" class="timer-big">-- / 50.00</div>
         <div class="hatched-bar">
           <div id="primaryFill" class="hatched-fill" style="width: 0%;"></div>
         </div>
-        <div class="muted" id="primaryNote">Part A: 15 Marks | Part B: 35 Marks. Provisional score appears on upload and may change after full review.</div>
+        <div class="muted" id="primaryNote">
+          Current mark is provisional and NOT final. Final marks will be shared after checking timely submission, negative marking deductions, workbook cleanliness, and formula knowledge.
+        </div>
       </section>
     </div>
 
-    <!-- BENTO ROW 2: LIVE CANDIDATE BOARD + WORKBOOK CHECKLIST & UPLOAD -->
     <div class="bento-row-2">
       <!-- CARD 4: LIVE CANDIDATE OVERVIEW -->
       <section class="card">
@@ -507,23 +495,23 @@
 
         <div id="taskList">
           <div class="task-item" data-sheet="0_PartA_Formulas">
-            <div><div class="task-name">0_PartA_Formulas</div><div class="task-sub">6 Formula Scenarios (15 Marks)</div></div>
+            <div><div class="task-name">0_PartA_Formulas</div><div class="task-sub">6 Formula Scenarios (15.00 Marks)</div></div>
             <div class="task-check"></div>
           </div>
           <div class="task-item" data-sheet="1_Data_Clean">
-            <div><div class="task-name">1_Data_Clean</div><div class="task-sub">Voucher Export Cleanup (7 Marks)</div></div>
+            <div><div class="task-name">1_Data_Clean</div><div class="task-sub">Voucher Export Cleanup (7.00 Marks)</div></div>
             <div class="task-check"></div>
           </div>
           <div class="task-item" data-sheet="2_TB_Mapping">
-            <div><div class="task-name">2_TB_Mapping</div><div class="task-sub">Trial Balance &amp; Variance (10 Marks)</div></div>
+            <div><div class="task-name">2_TB_Mapping</div><div class="task-sub">Trial Balance &amp; Variance (10.00 Marks)</div></div>
             <div class="task-check"></div>
           </div>
           <div class="task-item" data-sheet="3_Aging_TDS">
-            <div><div class="task-name">3_Aging_TDS</div><div class="task-sub">Aging &amp; TDS Compliance (10 Marks)</div></div>
+            <div><div class="task-name">3_Aging_TDS</div><div class="task-sub">Aging &amp; TDS Compliance (10.00 Marks)</div></div>
             <div class="task-check"></div>
           </div>
           <div class="task-item" data-sheet="4_Recon_Challenge">
-            <div><div class="task-name">4_Recon_Challenge</div><div class="task-sub">Bank Recon &amp; Weekend Test (8 Marks)</div></div>
+            <div><div class="task-name">4_Recon_Challenge</div><div class="task-sub">Bank Recon &amp; Weekend Test (8.00 Marks)</div></div>
             <div class="task-check"></div>
           </div>
         </div>
@@ -541,15 +529,16 @@
   <div id="viewRules" class="hidden">
     <section class="card">
       <h2 class="card-title" style="font-size:1.15rem; margin-bottom:10px;">HFC Excel Evaluation Instructions</h2>
-      <ul style="color:var(--muted); padding-left:20px; line-height:1.7;">
+      <ul style="color:var(--muted); padding-left:20px; line-height:1.75;">
         <li><strong>Firm Context:</strong> Hussain Farhad &amp; Co. (HFC), Chartered Accountants (Dhaka &amp; Chattogram).</li>
-        <li><strong>Timing:</strong> 30 minutes active exam + 5 minutes safety cutoff for file upload.</li>
-        <li><strong>Part A (15 Marks):</strong> Inside sheet <code>0_PartA_Formulas</code>, write exact Excel formulas starting with <code>=</code> in Column D.</li>
-        <li><strong>Part B (35 Marks):</strong> Complete all 4 practical sheets using dynamic Excel formulas. Hardcoded values earn partial credit only.</li>
-        <li><strong>Primary Marking:</strong> Upon upload, SheetJS checks your workbook against SHA-256 answer hashes to show a provisional Primary Mark. Final marks may change after full review.</li>
+        <li><strong>Numeric ID Only:</strong> Enter your numeric Org/HFC ID (no symbols or letters). If your ID is not in the roster, enter your Full Name and Email Address.</li>
+        <li><strong>Timing:</strong> 30 minutes active exam + 5 minutes safety cutoff. Late uploads remain enabled but are tagged as Late.</li>
+        <li><strong>Provisional Marking Notice:</strong> The Primary Mark displayed upon upload is provisional and <strong>NOT final</strong>. Final marks will be shared after checking timely submission, negative marking deductions, workbook cleanliness, and formula knowledge.</li>
+        <li><strong>Integrity Policy:</strong> Do NOT modify question text or source numbers, do NOT upload another student's file, and do NOT process the `.xlsx` through AI tools. Violations are logged publicly beside your Submit Status.</li>
       </ul>
     </section>
   </div>
+
   <!-- TAB 3: ADMIN PANEL -->
   <div id="viewAdmin" class="hidden">
     <section id="adminLoginCard" class="card" style="max-width:440px;">
@@ -560,7 +549,7 @@
       </div>
       <div style="margin-bottom:12px;">
         <label for="admPass">Password</label>
-        <input id="admPass" type="password" placeholder="Password" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:12px; background:#f9fafb;" />
+        <input id="admPass" type="password" placeholder="Password" />
       </div>
       <div id="admError" class="banner error hidden"></div>
       <button class="btn" onclick="adminLogin()">Sign In as Admin</button>
@@ -577,14 +566,14 @@
         <button class="pill-btn" onclick="adminClearAll()" style="color:#b91c1c; border-color:#fecaca;">Reset All Sessions</button>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
-        <input id="admNewId" type="text" placeholder="HFC ID (e.g. HFC-1050)" style="flex:1; min-width:150px;" />
-        <input id="admNewName" type="text" placeholder="Full Name" style="flex:2; min-width:180px;" />
+        <input id="admNewId" type="text" inputmode="numeric" placeholder="Numeric ID (e.g. 244)" oninput="this.value=this.value.replace(/\D/g,'')" style="flex:1; min-width:150px;" />
+        <input id="admNewName" type="text" placeholder="Full Name (optional if in roster)" style="flex:2; min-width:180px;" />
         <button class="btn btn-emerald" style="width:auto;" onclick="adminAction('start')">Start Candidate</button>
       </div>
       <div class="table-wrap">
         <table class="board-table">
           <thead>
-            <tr><th>HFC ID</th><th>Name</th><th>Set</th><th>Status</th><th>Actions</th></tr>
+            <tr><th>HFC ID</th><th>Name</th><th>Set</th><th>Status</th><th>Cheat / AI Log</th><th>Actions</th></tr>
           </thead>
           <tbody id="adminBody"></tbody>
         </table>
@@ -595,33 +584,43 @@
 
 <script>
   const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbygXtVr-6X8cHlwdEJluuO-2NliC534E10MC2nevvmzp15PCRjCxbScWEWotX32_twCGQ/exec";
-  const SETS = ["A", "B", "C", "D", "E", "F"];
+  const SETS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"];
   const EXAM_MIN = 30;
   const SAFETY_MIN = 5;
+  const STORAGE_KEY = "hfc_exam_session_v2";
 
-  let state = { hfcId: "", name: "", assignedSet: "A", startEpochMs: 0, timerHandle: null, started: false };
+  let state = { hfcId: "", name: "", email: "", assignedSet: "A", startEpochMs: 0, timerHandle: null, started: false };
+  let lookupVerified = false;
   let primaryHashes = null;
   let boardFilter = "ALL";
   let serverOffsetMs = 0;
-  let boardData = [
-    { hfcId: "HFC-1012", name: "Nusrat Jahan", assignedSet: "B", startEpochMs: Date.now() - 840000, submitted: false },
-    { hfcId: "HFC-1019", name: "Mahmudul Hasan", assignedSet: "D", startEpochMs: Date.now() - 1320000, submitted: true, timingStatus: "ON_TIME", elapsedMin: 22.0 },
-    { hfcId: "HFC-1024", name: "Tanvir Ahmed", assignedSet: "A", startEpochMs: Date.now() - 1890000, submitted: false }
-  ];
+  let adminCreds = null;
+  let boardData = [];
 
   function isDemoMode() {
     return !GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("PASTE_YOUR_APPS_SCRIPT");
   }
   if (isDemoMode()) document.getElementById("demoBanner").classList.remove("hidden");
 
-  // Load SHA-256 Primary Marking hashes
+  // 3D Tilt interaction from animationwebsite
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".tilt-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg) translateY(-2px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+
   fetch("./sets/primary_hashes.json")
     .then(r => r.ok ? r.json() : null)
     .then(d => { primaryHashes = d; })
     .catch(() => {});
-
-  const STORAGE_KEY = "hfc_exam_session_v1";
-  let adminCreds = null;
 
   function switchTab(tab) {
     document.getElementById("tabOverview").classList.toggle("active", tab === "overview");
@@ -643,7 +642,7 @@
     t.className = "toast";
     t.textContent = msg;
     document.body.appendChild(t);
-    setTimeout(() => t.remove(), 3000);
+    setTimeout(() => t.remove(), 3200);
   }
 
   function shake(el) {
@@ -652,18 +651,30 @@
     el.classList.add("shake");
   }
 
+  function launchConfetti() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#3f7d19", "#7bc125", "#15803d", "#facc15", "#0b1908"];
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement("div");
+      p.className = "confetti-piece";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.backgroundColor = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * 0.35) + "s";
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 2100);
+    }
+  }
+
   function sanitizeFilename(s) {
     return s.replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "");
   }
 
-  function deterministicSet(hfcId) {
-    let hash = 0;
-    const clean = hfcId.trim().toUpperCase();
-    for (let i = 0; i < clean.length; i++) {
-      hash = ((hash << 5) - hash) + clean.charCodeAt(i);
-      hash |= 0;
-    }
-    return SETS[Math.abs(hash) % SETS.length];
+  function resetLookupState() {
+    lookupVerified = false;
+    document.getElementById("foundBox").classList.add("hidden");
+    document.getElementById("manualFields").classList.add("hidden");
+    document.getElementById("startBtn").classList.add("hidden");
+    document.getElementById("checkinError").classList.add("hidden");
   }
 
   async function postWithRetry(payload, maxAttempts = 4) {
@@ -688,14 +699,64 @@
     throw lastErr;
   }
 
-  async function startExam() {
-    const hfcId = document.getElementById("hfcId").value.trim().toUpperCase();
-    const name = document.getElementById("fullName").value.trim();
+  async function lookupEmployeeId() {
+    const hfcId = document.getElementById("hfcId").value.replace(/\D/g, "");
+    document.getElementById("hfcId").value = hfcId;
     const errBox = document.getElementById("checkinError");
     errBox.classList.add("hidden");
 
-    if (!hfcId || !name) {
-      errBox.textContent = "Please enter both your HFC ID and Full Name.";
+    if (!hfcId) {
+      errBox.textContent = "Please enter your numeric HFC / Org ID (numbers only).";
+      errBox.classList.remove("hidden");
+      shake(document.getElementById("sessionCard"));
+      return;
+    }
+
+    const btn = document.getElementById("lookupBtn");
+    btn.disabled = true;
+    btn.classList.add("shimmer-loading");
+    btn.textContent = "...";
+
+    try {
+      const data = await postWithRetry({ action: "lookupId", hfcId });
+      if (data.status !== "ok") throw new Error(data.message || "Lookup failed.");
+      lookupVerified = true;
+      if (data.found) {
+        state.name = data.name;
+        state.email = data.email;
+        document.getElementById("fullName").value = data.name;
+        document.getElementById("candEmail").value = data.email;
+        document.getElementById("foundBox").innerHTML =
+          `<strong>${data.name}</strong><br><span class="muted">${data.designation} (${data.email})</span>`;
+        document.getElementById("foundBox").classList.remove("hidden");
+        document.getElementById("manualFields").classList.add("hidden");
+      } else {
+        document.getElementById("foundBox").classList.add("hidden");
+        document.getElementById("manualFields").classList.remove("hidden");
+        document.getElementById("fullName").value = "";
+        document.getElementById("candEmail").value = "";
+      }
+      document.getElementById("startBtn").classList.remove("hidden");
+    } catch (err) {
+      errBox.textContent = err.message;
+      errBox.classList.remove("hidden");
+      shake(document.getElementById("sessionCard"));
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove("shimmer-loading");
+      btn.textContent = "Find";
+    }
+  }
+
+  async function startExam() {
+    const hfcId = document.getElementById("hfcId").value.replace(/\D/g, "");
+    const name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("candEmail").value.trim();
+    const errBox = document.getElementById("checkinError");
+    errBox.classList.add("hidden");
+
+    if (!hfcId || !name || !email) {
+      errBox.textContent = "Please enter your numeric ID, Full Name, and Email Address.";
       errBox.classList.remove("hidden");
       shake(document.getElementById("sessionCard"));
       return;
@@ -703,22 +764,18 @@
 
     const btn = document.getElementById("startBtn");
     btn.disabled = true;
+    btn.classList.add("shimmer-loading");
     btn.textContent = "Assigning Set...";
 
     try {
-      if (isDemoMode()) {
-        state = { hfcId, name, assignedSet: deterministicSet(hfcId), startEpochMs: Date.now(), started: true };
-        boardData.unshift({ hfcId, name, assignedSet: state.assignedSet, startEpochMs: state.startEpochMs, submitted: false });
-      } else {
-        const data = await postWithRetry({ action: "startExam", hfcId, name });
-        if (data.status !== "ok") throw new Error(data.message || "Could not start exam.");
-        state = {
-          hfcId: data.hfcId, name: data.name,
-          assignedSet: data.assignedSet, startEpochMs: data.startEpochMs, started: true
-        };
-      }
+      const data = await postWithRetry({ action: "startExam", hfcId, name, email });
+      if (data.status !== "ok") throw new Error(data.message || "Could not start exam.");
+      state = {
+        hfcId: data.hfcId, name: data.name, email: data.email || email,
+        assignedSet: data.assignedSet, startEpochMs: data.startEpochMs, started: true
+      };
 
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ hfcId: state.hfcId, name: state.name }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ hfcId: state.hfcId, name: state.name, email: state.email }));
       document.getElementById("checkinForm").classList.add("hidden");
       document.getElementById("activeSessionBox").classList.remove("hidden");
       document.getElementById("setBadge").textContent = "Set " + state.assignedSet;
@@ -727,16 +784,17 @@
 
       const targetFile = `${sanitizeFilename(state.hfcId)}_${sanitizeFilename(state.name)}_Set${state.assignedSet}.xlsx`;
       document.getElementById("candidateMeta").innerHTML =
-        `<strong>${state.name}</strong> (${state.hfcId})<br>Target File: <code class="mono">${targetFile}</code>`;
+        `<strong>${state.name}</strong> (ID: ${state.hfcId})<br>Target File: <code class="mono">${targetFile}</code>`;
 
       startTimer();
-      renderBoard();
+      await refreshBoard();
       showToast(`Assigned Set ${state.assignedSet}. Timer started.`);
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
       shake(document.getElementById("sessionCard"));
       btn.disabled = false;
+      btn.classList.remove("shimmer-loading");
       btn.textContent = "Start Exam & Assign Set";
     }
   }
@@ -817,9 +875,61 @@
     }
   }
 
-  async function sha256Hex16(str) {
+  async function sha256Hex(str, len = 16) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, len);
+  }
+
+  function normSourceCellJs(cell) {
+    if (!cell || cell.v === undefined || cell.v === null) return "";
+    if (cell.t === "d" && cell.v instanceof Date) {
+      return cell.v.toISOString().slice(0, 10);
+    }
+    if (cell.t === "n") {
+      // Handle Excel serial date on date-formatted cells (3_Aging_TDS!B3 & col C)
+      if (cell.z && /mmm|yy|dd/i.test(cell.z) && cell.v > 40000 && cell.v < 60000) {
+        const d = new Date(Math.round((cell.v - 25569) * 86400 * 1000));
+        return d.toISOString().slice(0, 10);
+      }
+      const n = Number(cell.v);
+      if (Number.isInteger(n)) return String(n);
+      return Number(n.toFixed(4)).toString();
+    }
+    return String(cell.v);
+  }
+
+  async function computeWorkbookSourceHash(wb) {
+    const specs = [
+      ["0_PartA_Formulas", ["A","B","C"], 5, 11],
+      ["1_Data_Clean", ["A","B","C"], 6, 25],
+      ["2_TB_Mapping", ["A","B","C","D"], 6, 19],
+      ["2_TB_Mapping", ["J","K"], 6, 17],
+      ["2_TB_Mapping", ["J"], 20, 24],
+      ["3_Aging_TDS", ["B"], 3, 3],
+      ["3_Aging_TDS", ["A","B","C","D","E"], 7, 26],
+      ["3_Aging_TDS", ["K","L"], 7, 10],
+      ["4_Recon_Challenge", ["A","B","C"], 6, 20],
+      ["4_Recon_Challenge", ["F","G","H"], 6, 16],
+      ["4_Recon_Challenge", ["A","B","C","D"], 24, 48]
+    ];
+    const parts = [];
+    // Match exact order in generate_exam_sets.py SOURCE_CELL_SPECS
+    const pushCell = (sn, c, r) => {
+      const ws = wb.Sheets[sn];
+      parts.push(`${sn}!${c}${r}=${ws ? normSourceCellJs(ws[c + r]) : ""}`);
+    };
+    ["A","B","C"].forEach(c => { for (let r = 5; r <= 11; r++) pushCell("0_PartA_Formulas", c, r); });
+    ["A","B","C"].forEach(c => { for (let r = 6; r <= 25; r++) pushCell("1_Data_Clean", c, r); });
+    ["A","B","C","D"].forEach(c => { for (let r = 6; r <= 19; r++) pushCell("2_TB_Mapping", c, r); });
+    ["J","K"].forEach(c => { for (let r = 6; r <= 17; r++) pushCell("2_TB_Mapping", c, r); });
+    for (let r = 20; r <= 24; r++) pushCell("2_TB_Mapping", "J", r);
+    pushCell("3_Aging_TDS", "B", 3);
+    ["A","B","C","D","E"].forEach(c => { for (let r = 7; r <= 26; r++) pushCell("3_Aging_TDS", c, r); });
+    ["K","L"].forEach(c => { for (let r = 7; r <= 10; r++) pushCell("3_Aging_TDS", c, r); });
+    ["A","B","C"].forEach(c => { for (let r = 6; r <= 20; r++) pushCell("4_Recon_Challenge", c, r); });
+    ["F","G","H"].forEach(c => { for (let r = 6; r <= 16; r++) pushCell("4_Recon_Challenge", c, r); });
+    ["A","B","C","D"].forEach(c => { for (let r = 24; r <= 48; r++) pushCell("4_Recon_Challenge", c, r); });
+    return await sha256Hex(parts.join("\n"), 24);
   }
 
   async function computePrimaryMarking(arrayBuffer) {
@@ -828,7 +938,6 @@
     let totalFilled = 0;
     let score = 0;
 
-    // Check Part A (0_PartA_Formulas!D5:D11)
     const wsA = wb.Sheets["0_PartA_Formulas"];
     let partAFilled = 0;
     if (wsA) {
@@ -852,16 +961,16 @@
       if (d11.startsWith("=") && d11.includes("WEEKDAY") && d11.includes("100000")) score += 3;
     }
 
-    // Check Part B via SHA-256 hashes
-    const setHashes = primaryHashes ? primaryHashes[state.assignedSet] : null;
+    const setInfo = primaryHashes ? primaryHashes[state.assignedSet] : null;
+    const setCells = setInfo ? setInfo.cells : null;
     const partBSheets = ["1_Data_Clean", "2_TB_Mapping", "3_Aging_TDS", "4_Recon_Challenge"];
     const sheetDoneMap = { "0_PartA_Formulas": partAFilled > 0 };
 
     for (const sname of partBSheets) {
       const ws = wb.Sheets[sname];
       let sFilled = 0;
-      if (ws && setHashes && setHashes[sname]) {
-        for (const [coord, rule] of Object.entries(setHashes[sname])) {
+      if (ws && setCells && setCells[sname]) {
+        for (const [coord, rule] of Object.entries(setCells[sname])) {
           const cell = ws[coord];
           if (!cell) continue;
           const hasFormula = Boolean(cell.f);
@@ -870,10 +979,8 @@
             const normVal = rule.t.startsWith("num")
               ? Number(cell.v).toFixed(2)
               : String(cell.v).trim().toLowerCase();
-            const h = await sha256Hex16(`${state.assignedSet}|${sname}|${coord}|${normVal}`);
-            if (h === rule.h) {
-              score += hasFormula ? rule.p : rule.p * 0.5;
-            }
+            const h = await sha256Hex(`${state.assignedSet}|${sname}|${coord}|${normVal}`, 16);
+            if (h === rule.h) score += hasFormula ? rule.p : rule.p * 0.5;
           }
         }
       }
@@ -890,7 +997,65 @@
     });
     document.getElementById("sheetCountTag").textContent = `${completedSheets} / 5 Sheets`;
 
-    return { primaryScore: Number(score.toFixed(1)), filledCells: totalFilled };
+    return { primaryScore: Number(score.toFixed(2)), filledCells: totalFilled };
+  }
+
+  async function inspectCheatAndAI(buf) {
+    const logs = [];
+    let ownerId = "";
+    let isFraud = false;
+    try {
+      const zip = await JSZip.loadAsync(buf);
+      if (zip.file("docProps/core.xml")) {
+        const coreXml = await zip.file("docProps/core.xml").async("string");
+        const mId = coreXml.match(/HFC_ID=([^|<]+)/i);
+        if (mId) {
+          ownerId = mId[1].trim();
+          if (ownerId !== state.hfcId.trim()) {
+            isFraud = true;
+            logs.push(`EXPELLED (Used ${ownerId}'s sheet)`);
+          }
+        } else {
+          logs.push("AI_SUSPECTED (MissingOriginStamp)");
+        }
+      }
+      if (zip.file("docProps/app.xml")) {
+        const appXml = await zip.file("docProps/app.xml").async("string");
+        const mApp = appXml.match(/<Application>(.*?)<\/Application>/i);
+        const appName = mApp ? mApp[1] : "";
+        if (/openpyxl|xlsxwriter|pandas/i.test(appName)) {
+          logs.push(`AI_SUSPECTED (App=${appName})`);
+        }
+      }
+      const wb = XLSX.read(buf, { type: "array", cellFormula: true, cellNF: true });
+      let fCount = 0, uncached = 0;
+      ["1_Data_Clean", "2_TB_Mapping", "3_Aging_TDS", "4_Recon_Challenge"].forEach(sn => {
+        const ws = wb.Sheets[sn];
+        if (!ws) return;
+        Object.keys(ws).forEach(k => {
+          if (k[0] === "!") return;
+          if (ws[k] && ws[k].f) {
+            fCount++;
+            if (ws[k].v === undefined) uncached++;
+          }
+        });
+      });
+      if (fCount >= 5 && !zip.file("xl/calcChain.xml")) logs.push("AI_SUSPECTED (No calcChain)");
+      if (fCount >= 5 && (uncached / fCount) > 0.5) logs.push("AI_SUSPECTED (UncachedFormulas)");
+
+      const expectedDataHash = primaryHashes && primaryHashes[state.assignedSet] ? primaryHashes[state.assignedSet].data_hash : "";
+      if (expectedDataHash) {
+        const actualHash = await computeWorkbookSourceHash(wb);
+        if (actualHash !== expectedDataHash) {
+          logs.push("DATA_TAMPERED (Modified question/data)");
+        }
+      }
+    } catch (_) {}
+    return {
+      isFraud,
+      fraudReason: isFraud ? `EXPELLED (Used ${ownerId}'s sheet)` : "",
+      cheatLog: logs.length ? logs.join(" | ") : "Clean"
+    };
   }
 
   async function previewSelectedFile() {
@@ -907,56 +1072,6 @@
       r.onerror = reject;
       r.readAsDataURL(file);
     });
-  }
-
-  async function inspectCheatAndAI(buf) {
-    const logs = [];
-    let ownerId = "";
-    let isFraud = false;
-    try {
-      const zip = await JSZip.loadAsync(buf);
-      if (zip.file("docProps/core.xml")) {
-        const coreXml = await zip.file("docProps/core.xml").async("string");
-        const mId = coreXml.match(/HFC_ID=([^|<]+)/i);
-        if (mId) {
-          ownerId = mId[1].trim().toUpperCase();
-          if (ownerId !== state.hfcId.trim().toUpperCase()) {
-            isFraud = true;
-            logs.push(`EXPELLED (Used ${ownerId}'s sheet)`);
-          }
-        } else {
-          logs.push("AI_SUSPECTED (MissingOriginStamp)");
-        }
-      }
-      if (zip.file("docProps/app.xml")) {
-        const appXml = await zip.file("docProps/app.xml").async("string");
-        const mApp = appXml.match(/<Application>(.*?)<\/Application>/i);
-        const appName = mApp ? mApp[1] : "";
-        if (/openpyxl|xlsxwriter|pandas/i.test(appName)) {
-          logs.push(`AI_SUSPECTED (App=${appName})`);
-        }
-      }
-      const wb = XLSX.read(buf, { type: "array", cellFormula: true });
-      let fCount = 0, uncached = 0;
-      ["1_Data_Clean", "2_TB_Mapping", "3_Aging_TDS", "4_Recon_Challenge"].forEach(sn => {
-        const ws = wb.Sheets[sn];
-        if (!ws) return;
-        Object.keys(ws).forEach(k => {
-          if (k[0] === "!") return;
-          if (ws[k] && ws[k].f) {
-            fCount++;
-            if (ws[k].v === undefined) uncached++;
-          }
-        });
-      });
-      if (fCount >= 5 && !zip.file("xl/calcChain.xml")) logs.push("AI_SUSPECTED (No calcChain)");
-      if (fCount >= 5 && (uncached / fCount) > 0.5) logs.push("AI_SUSPECTED (UncachedFormulas)");
-    } catch (_) {}
-    return {
-      isFraud,
-      fraudReason: isFraud ? `EXPELLED (Used ${ownerId}'s sheet)` : "",
-      cheatLog: logs.length ? logs.join(" | ") : "Clean"
-    };
   }
 
   async function submitExam() {
@@ -979,6 +1094,7 @@
 
     const btn = document.getElementById("submitBtn");
     btn.disabled = true;
+    btn.classList.add("shimmer-loading");
     btn.textContent = "Uploading & Computing Primary Mark...";
 
     try {
@@ -988,55 +1104,53 @@
       const b64 = await fileToBase64(file);
       const renamedFile = `${sanitizeFilename(state.hfcId)}_${sanitizeFilename(state.name)}_Set${state.assignedSet}.xlsx`;
 
-      if (isDemoMode()) {
-        const idx = boardData.findIndex(x => x.hfcId === state.hfcId);
-        if (idx >= 0) {
-          boardData[idx].submitted = true;
-          boardData[idx].elapsedMin = Number(((Date.now() - state.startEpochMs) / 60000).toFixed(1));
-          boardData[idx].timingStatus = audit.isFraud ? audit.fraudReason : "ON_TIME";
-          boardData[idx].cheatLog = audit.cheatLog;
-        }
-      } else {
-        const resData = await postWithRetry({
-          action: "submitExam",
-          hfcId: state.hfcId,
-          name: state.name,
-          assignedSet: state.assignedSet,
-          fileName: renamedFile,
-          fileBase64: b64,
-          primaryScore: primary.primaryScore,
-          filledCells: primary.filledCells,
-          fraudFlag: audit.fraudReason,
-          cheatLog: audit.cheatLog
-        });
-        if (resData.status !== "ok") throw new Error(resData.message || "Submission failed.");
-      }
+      const resData = await postWithRetry({
+        action: "submitExam",
+        hfcId: state.hfcId,
+        name: state.name,
+        email: state.email,
+        assignedSet: state.assignedSet,
+        fileName: renamedFile,
+        fileBase64: b64,
+        primaryScore: primary.primaryScore,
+        filledCells: primary.filledCells,
+        fraudFlag: audit.fraudReason,
+        cheatLog: audit.cheatLog
+      });
+      if (resData.status !== "ok") throw new Error(resData.message || "Submission failed.");
 
       clearInterval(state.timerHandle);
+      const scoreEl = document.getElementById("primaryScoreBig");
+      scoreEl.classList.remove("pop-in");
+      void scoreEl.offsetWidth;
+      scoreEl.classList.add("pop-in");
+
       if (audit.isFraud) {
-        document.getElementById("primaryScoreBig").textContent = "EXPELLED";
+        scoreEl.textContent = "EXPELLED";
         document.getElementById("primaryFill").style.width = "0%";
         document.getElementById("primaryBadge").textContent = "Flagged";
         document.getElementById("primaryBadge").className = "pill-tag expired";
-        document.getElementById("primaryNote").textContent =
-          `Marked as ${audit.cheatLog}. File uploaded for disciplinary review.`;
+        document.getElementById("primaryNote").textContent = `Marked as ${audit.cheatLog}.`;
       } else {
-        document.getElementById("primaryScoreBig").textContent = `${primary.primaryScore} / 50`;
+        scoreEl.textContent = `${primary.primaryScore.toFixed(2)} / 50.00`;
         document.getElementById("primaryFill").style.width = `${Math.min(100, (primary.primaryScore / 50) * 100)}%`;
         document.getElementById("primaryBadge").textContent = audit.cheatLog === "Clean" ? "Provisional" : "Flagged";
         document.getElementById("primaryBadge").className = audit.cheatLog === "Clean" ? "pill-tag live" : "pill-tag safety";
         document.getElementById("primaryNote").textContent =
-          `Uploaded ${renamedFile} (${primary.filledCells} cells). Log: ${audit.cheatLog}. Final marks may change after full review.`;
+          `Provisional score (${primary.filledCells} cells, Log: ${audit.cheatLog}). NOT FINAL: Final marks will be shared after checking timely submission, negative marking deductions, cleanliness, and formula knowledge.`;
+        if (audit.cheatLog === "Clean") launchConfetti();
       }
 
+      btn.classList.remove("shimmer-loading");
       btn.textContent = "Submitted";
-      renderBoard();
-      showToast(audit.isFraud ? audit.fraudReason : `Submitted! Primary Mark: ${primary.primaryScore} / 50`);
+      await refreshBoard();
+      showToast(audit.isFraud ? audit.fraudReason : `Submitted! Primary Mark: ${primary.primaryScore.toFixed(2)} / 50.00`);
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
       shake(errBox);
       btn.disabled = false;
+      btn.classList.remove("shimmer-loading");
       btn.textContent = "Upload & Submit Exam";
     }
   }
@@ -1072,7 +1186,7 @@
 
     const tbody = document.getElementById("boardBody");
     if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center; padding:20px;">No matching candidates.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center; padding:20px;">No candidates yet.</td></tr>`;
       return;
     }
 
@@ -1080,7 +1194,7 @@
       let timeText = "";
       let statusHtml = "";
       const logText = c.cheatLog || (c.submitted ? "Clean" : "-");
-      const isCheat = /EXPELLED|AI_SUSPECTED/i.test(logText);
+      const isCheat = /EXPELLED|AI_SUSPECTED|DATA_TAMPERED/i.test(logText);
       const logHtml = logText === "-"
         ? `<span class="muted">-</span>`
         : `<span class="status-pill ${isCheat ? "st-expired" : "st-done"}">${logText}</span>`;
@@ -1115,7 +1229,6 @@
   }
 
   async function refreshBoard() {
-    if (isDemoMode()) { renderBoard(); return; }
     try {
       const res = await fetch(GAS_WEB_APP_URL);
       const data = await res.json();
@@ -1123,12 +1236,18 @@
         serverOffsetMs = (data.serverNowMs || Date.now()) - Date.now();
         boardData = data.candidates;
         const pStatus = data.portalStatus || "CLOSED";
+        const heroState = document.getElementById("heroPortalState");
+        if (heroState) {
+          heroState.textContent = "Portal: " + pStatus;
+          heroState.className = pStatus === "OPEN" ? "pill-tag live" : "pill-tag expired";
+        }
         const badge = document.getElementById("adminPortalBadge");
         if (badge) {
           badge.textContent = "Portal: " + pStatus;
           badge.className = pStatus === "OPEN" ? "pill-tag live" : "pill-tag expired";
         }
         renderBoard();
+        if (adminCreds) renderAdminTable();
       }
     } catch (_) {}
   }
@@ -1137,12 +1256,12 @@
   setInterval(renderBoard, 1000);
   setInterval(refreshBoard, 25000 + Math.floor(Math.random() * 5000));
 
-  // Auto-resume session on page refresh
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     if (saved && saved.hfcId && saved.name) {
       document.getElementById("hfcId").value = saved.hfcId;
       document.getElementById("fullName").value = saved.name;
+      document.getElementById("candEmail").value = saved.email || "";
       startExam();
     }
   } catch (_) {}
@@ -1153,12 +1272,8 @@
     const err = document.getElementById("admError");
     err.classList.add("hidden");
     try {
-      if (!isDemoMode()) {
-        const res = await postWithRetry({ action: "adminAction", subAction: "login", adminUser: u, adminPass: p });
-        if (res.status !== "ok") throw new Error(res.message || "Invalid login.");
-      } else if (u !== "towshinst" || p !== "towshin@T") {
-        throw new Error("Invalid admin credentials.");
-      }
+      const res = await postWithRetry({ action: "adminAction", subAction: "login", adminUser: u, adminPass: p });
+      if (res.status !== "ok") throw new Error(res.message || "Invalid login.");
       adminCreds = { u, p };
       document.getElementById("adminLoginCard").classList.add("hidden");
       document.getElementById("adminPanelCard").classList.remove("hidden");
@@ -1167,13 +1282,14 @@
     } catch (e) {
       err.textContent = e.message;
       err.classList.remove("hidden");
+      shake(document.getElementById("adminLoginCard"));
     }
   }
 
   function renderAdminTable() {
     const tbody = document.getElementById("adminBody");
     if (!boardData.length) {
-      tbody.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center; padding:16px;">No candidates yet.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center; padding:16px;">No candidates yet.</td></tr>`;
       return;
     }
     tbody.innerHTML = boardData.map(c => `
@@ -1182,6 +1298,7 @@
         <td>${c.name}</td>
         <td class="mono">Set ${c.assignedSet}</td>
         <td>${c.submitted ? (c.timingStatus || "Submitted") : "Running"}</td>
+        <td>${c.cheatLog || "-"}</td>
         <td style="display:flex; gap:6px;">
           <button class="pill-btn" onclick="adminAction('end','${c.hfcId}')">End</button>
           <button class="pill-btn" style="color:#b91c1c;" onclick="adminAction('delete','${c.hfcId}')">Delete</button>
@@ -1191,48 +1308,32 @@
 
   async function adminAction(subAction, hfcIdArg) {
     if (!adminCreds) return;
-    const hfcId = (hfcIdArg || document.getElementById("admNewId").value).trim().toUpperCase();
+    const hfcId = (hfcIdArg || document.getElementById("admNewId").value).replace(/\D/g, "");
     const name = document.getElementById("admNewName").value.trim();
-    if (subAction === "start" && (!hfcId || !name)) { showToast("Enter HFC ID and Name."); return; }
-    if (!isDemoMode()) {
-      const res = await postWithRetry({
-        action: "adminAction", subAction, hfcId, name,
-        adminUser: adminCreds.u, adminPass: adminCreds.p
-      });
-      if (res.status !== "ok") { showToast(res.message || "Error"); return; }
-      await refreshBoard();
-    } else {
-      if (subAction === "start") boardData.unshift({ hfcId, name, assignedSet: deterministicSet(hfcId), startEpochMs: Date.now(), submitted: false });
-      if (subAction === "end") { const x = boardData.find(i => i.hfcId === hfcId); if (x) { x.submitted = true; x.timingStatus = "ENDED_BY_ADMIN"; } }
-      if (subAction === "delete") boardData = boardData.filter(i => i.hfcId !== hfcId);
-      renderBoard();
-    }
-    renderAdminTable();
+    if (subAction === "start" && !hfcId) { showToast("Enter numeric HFC ID."); return; }
+    const res = await postWithRetry({
+      action: "adminAction", subAction, hfcId, name,
+      adminUser: adminCreds.u, adminPass: adminCreds.p
+    });
+    if (res.status !== "ok") { showToast(res.message || "Error"); return; }
+    await refreshBoard();
     showToast(`Admin ${subAction} done.`);
   }
 
   async function adminPortalGate(subAction) {
     if (!adminCreds) return;
-    if (!isDemoMode()) {
-      const res = await postWithRetry({
-        action: "adminAction", subAction, adminUser: adminCreds.u, adminPass: adminCreds.p
-      });
-      if (res.status !== "ok") { showToast(res.message || "Error"); return; }
-      await refreshBoard();
-    }
+    const res = await postWithRetry({
+      action: "adminAction", subAction, adminUser: adminCreds.u, adminPass: adminCreds.p
+    });
+    if (res.status !== "ok") { showToast(res.message || "Error"); return; }
+    await refreshBoard();
     showToast(subAction === "openPortal" ? "Assessment Portal OPENED." : "Final Submissions CLOSED.");
   }
 
   async function adminClearAll() {
     if (!adminCreds || !confirm("Reset ALL Sessions and Submissions and close portal?")) return;
-    if (!isDemoMode()) {
-      await postWithRetry({ action: "adminAction", subAction: "clearAll", adminUser: adminCreds.u, adminPass: adminCreds.p });
-      await refreshBoard();
-    } else {
-      boardData = [];
-      renderBoard();
-    }
-    renderAdminTable();
+    await postWithRetry({ action: "adminAction", subAction: "clearAll", adminUser: adminCreds.u, adminPass: adminCreds.p });
+    await refreshBoard();
     showToast("All sessions reset & portal closed.");
   }
 </script>
