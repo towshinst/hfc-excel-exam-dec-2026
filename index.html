@@ -436,18 +436,18 @@
         </svg>
       </section>
 
-      <!-- CARD 3: PRIMARY MARKING -->
+      <!-- CARD 3: SUBMISSION STATUS -->
       <section class="card tilt-card">
         <div class="card-head">
-          <h2 class="card-title">Primary Marking</h2>
+          <h2 class="card-title">Submission Status</h2>
           <span id="primaryBadge" class="pill-tag">Pending Upload</span>
         </div>
-        <div id="primaryScoreBig" class="timer-big">-- / 100.00</div>
+        <div id="primaryScoreBig" class="timer-big">Ready</div>
         <div class="hatched-bar">
           <div id="primaryFill" class="hatched-fill" style="width: 0%;"></div>
         </div>
         <div class="muted" id="primaryNote">
-          Current mark is provisional and NOT final. Final marks will be shared after checking timely submission, negative marking deductions, workbook cleanliness, and formula knowledge.
+          Upload your completed .xlsx file. Final marks (weighted to 100.00) will be published after full review.
         </div>
       </section>
     </div>
@@ -523,7 +523,7 @@
         </div>
 
         <div style="margin-top:14px;">
-          <input id="excelFile" type="file" accept=".xlsx" onchange="previewSelectedFile()" style="margin-bottom:10px;" />
+          <input id="excelFile" type="file" accept=".xlsx" style="margin-bottom:10px;" />
           <div id="submitError" class="banner error hidden"></div>
           <button id="submitBtn" class="btn" onclick="submitExam()" disabled>Upload &amp; Submit Exam</button>
         </div>
@@ -635,10 +635,7 @@
     });
   }
 
-  fetch("./sets/primary_hashes.json")
-    .then(r => r.ok ? r.json() : null)
-    .then(d => { primaryHashes = d; })
-    .catch(() => {});
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
   function switchTab(tab) {
     document.getElementById("tabOverview").classList.toggle("active", tab === "overview");
@@ -745,7 +742,7 @@
         document.getElementById("fullName").value = data.name;
         document.getElementById("candEmail").value = data.email;
         document.getElementById("foundBox").innerHTML =
-          `<strong>${data.name}</strong><br><span class="muted">${data.designation} (${data.email})</span>`;
+          `<strong>${esc(data.name)}</strong><br><span class="muted">${esc(data.designation)} (${esc(data.email)})</span>`;
         document.getElementById("foundBox").classList.remove("hidden");
         document.getElementById("manualFields").classList.add("hidden");
       } else {
@@ -801,7 +798,7 @@
 
       const targetFile = `${sanitizeFilename(state.hfcId)}_${sanitizeFilename(state.name)}_Set${state.assignedSet}.xlsx`;
       document.getElementById("candidateMeta").innerHTML =
-        `<strong>${state.name}</strong> (ID: ${state.hfcId})<br>Target File: <code class="mono">${targetFile}</code>`;
+        `<strong>${esc(state.name)}</strong> (ID: ${esc(state.hfcId)})<br>Target File: <code class="mono">${esc(targetFile)}</code>`;
 
       if (data.alreadySubmitted) {
         clearInterval(state.timerHandle);
@@ -836,7 +833,7 @@
     const curve = document.getElementById("timerCurve");
 
     function tick() {
-      const elapsed = Date.now() - state.startEpochMs;
+      const elapsed = (Date.now() + serverOffsetMs) - state.startEpochMs;
       const pct = Math.min(1, Math.max(0, elapsed / examMs));
       curve.style.strokeDashoffset = String(Math.round(pct * 300));
 
@@ -1156,25 +1153,25 @@
       scoreEl.classList.add("pop-in");
 
       if (audit.isFraud) {
-        scoreEl.textContent = "EXPELLED";
-        document.getElementById("primaryFill").style.width = "0%";
-        document.getElementById("primaryBadge").textContent = "Flagged";
-        document.getElementById("primaryBadge").className = "pill-tag expired";
-        document.getElementById("primaryNote").textContent = `Marked as ${audit.cheatLog}.`;
+        scoreEl.textContent = "Flagged";
+        document.getElementById("primaryFill").style.width = "100%";
+        document.getElementById("primaryBadge").textContent = "Review";
+        document.getElementById("primaryBadge").className = "pill-tag safety";
+        document.getElementById("primaryNote").textContent = "Uploaded. Flagged for admin review.";
       } else {
-        scoreEl.textContent = `${primary.primaryScore.toFixed(2)} / 100.00`;
-        document.getElementById("primaryFill").style.width = `${Math.min(100, primary.primaryScore)}%`;
-        document.getElementById("primaryBadge").textContent = audit.cheatLog === "Clean" ? "Provisional" : "Flagged";
-        document.getElementById("primaryBadge").className = audit.cheatLog === "Clean" ? "pill-tag live" : "pill-tag safety";
+        scoreEl.textContent = "Uploaded";
+        document.getElementById("primaryFill").style.width = "100%";
+        document.getElementById("primaryBadge").textContent = "Submitted";
+        document.getElementById("primaryBadge").className = "pill-tag live";
         document.getElementById("primaryNote").textContent =
-          `Provisional score (${primary.sheetsDone} sheets, Log: ${audit.cheatLog}). NOT FINAL: Final marks will be shared after checking timely submission, negative marking deductions, cleanliness, and formula knowledge.`;
-        if (audit.cheatLog === "Clean") launchConfetti();
+          `Uploaded ${renamedFile} (${primary.sheetsDone} sheets). Results will be published after full review.`;
+        launchConfetti();
       }
 
       btn.classList.remove("shimmer-loading");
       btn.textContent = "Submitted";
       await refreshBoard();
-      showToast(audit.isFraud ? audit.fraudReason : `Submitted! Primary Mark: ${primary.primaryScore.toFixed(2)} / 100.00`);
+      showToast("Exam submitted! Results will be published after full review.");
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
@@ -1262,17 +1259,17 @@
       const markCell = c.submitted && c.primaryScore != null ? `${Number(c.primaryScore).toFixed(2)}` : "-";
       return `
         <tr>
-          <td class="mono"><strong>${c.hfcId}</strong></td>
-          <td>${c.name}</td>
-          <td class="mono">Set ${c.assignedSet}</td>
-          <td class="mono">${timeText}</td>
-          <td class="mono">${c.sheetsDone || "-"}</td>
-          ${boardConfig.showScore ? `<td class="mono"><strong>${markCell}</strong></td>` : ""}
+          <td class="mono"><strong>${esc(c.hfcId)}</strong></td>
+          <td>${esc(c.name)}</td>
+          <td class="mono">Set ${esc(c.assignedSet)}</td>
+          <td class="mono">${esc(timeText)}</td>
+          <td class="mono">${esc(c.sheetsDone || "-")}</td>
+          ${boardConfig.showScore ? `<td class="mono"><strong>${esc(markCell)}</strong></td>` : ""}
           <td>${statusHtml}</td>
           ${boardConfig.showCheat ? `<td>${logHtml}</td>` : ""}
-          ${boardConfig.showIp ? `<td class="mono">${c.ipAddr || "-"}</td>` : ""}
-          ${boardConfig.showDevice ? `<td class="muted">${c.deviceInfo || "-"}</td>` : ""}
-          ${boardConfig.showModBy ? `<td class="muted">${c.lastModBy || "-"}</td>` : ""}
+          ${boardConfig.showIp ? `<td class="mono">${esc(c.ipAddr || "-")}</td>` : ""}
+          ${boardConfig.showDevice ? `<td class="muted">${esc(c.deviceInfo || "-")}</td>` : ""}
+          ${boardConfig.showModBy ? `<td class="muted">${esc(c.lastModBy || "-")}</td>` : ""}
         </tr>`;
     }).join("");
   }
@@ -1354,14 +1351,14 @@
     }
     tbody.innerHTML = boardData.map(c => `
       <tr>
-        <td class="mono"><strong>${c.hfcId}</strong></td>
-        <td>${c.name}</td>
-        <td class="mono">Set ${c.assignedSet}</td>
-        <td>${c.submitted ? (c.timingStatus || "Submitted") : "Running"}</td>
-        <td>${c.cheatLog || "-"}</td>
+        <td class="mono"><strong>${esc(c.hfcId)}</strong></td>
+        <td>${esc(c.name)}</td>
+        <td class="mono">Set ${esc(c.assignedSet)}</td>
+        <td>${esc(c.submitted ? (c.timingStatus || "Submitted") : "Running")}</td>
+        <td>${esc(c.cheatLog || "-")}</td>
         <td style="display:flex; gap:6px;">
-          <button class="pill-btn" onclick="adminAction('end','${c.hfcId}')">End</button>
-          <button class="pill-btn" style="color:#b91c1c;" onclick="adminAction('delete','${c.hfcId}')">Delete</button>
+          <button class="pill-btn" onclick="adminAction('end','${esc(c.hfcId)}')">End</button>
+          <button class="pill-btn" style="color:#b91c1c;" onclick="adminAction('delete','${esc(c.hfcId)}')">Delete</button>
         </td>
       </tr>`).join("");
   }
