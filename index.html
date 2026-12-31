@@ -393,6 +393,7 @@
     <div class="hero-tabs">
       <button id="tabOverview" class="hero-tab active" onclick="switchTab('overview')">Overview &amp; Exam</button>
       <button id="tabRules" class="hero-tab" onclick="switchTab('rules')">Exam Instructions</button>
+      <button id="tabAdmin" class="hero-tab" onclick="switchTab('admin')">Admin</button>
     </div>
   </div>
 </header>
@@ -429,6 +430,7 @@
         <div id="activeSessionBox" class="hidden">
           <div id="candidateMeta" class="muted" style="margin-bottom:14px;"></div>
           <button id="downloadBtn" class="btn btn-emerald" onclick="downloadAssignedSet()">Download My Excel File</button>
+          <button class="pill-btn" style="margin-top:10px; width:100%;" onclick="clearLocalSession()">Switch Candidate</button>
         </div>
       </section>
 
@@ -546,6 +548,42 @@
       </ul>
     </section>
   </div>
+  <!-- TAB 3: ADMIN PANEL -->
+  <div id="viewAdmin" class="hidden">
+    <section id="adminLoginCard" class="card" style="max-width:440px;">
+      <h2 class="card-title" style="margin-bottom:12px;">Admin Sign-In</h2>
+      <div style="margin-bottom:10px;">
+        <label for="admUser">Username</label>
+        <input id="admUser" type="text" placeholder="Admin username" autocomplete="off" />
+      </div>
+      <div style="margin-bottom:12px;">
+        <label for="admPass">Password</label>
+        <input id="admPass" type="password" placeholder="Password" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:12px; background:#f9fafb;" />
+      </div>
+      <div id="admError" class="banner error hidden"></div>
+      <button class="btn" onclick="adminLogin()">Sign In as Admin</button>
+    </section>
+
+    <section id="adminPanelCard" class="card hidden">
+      <div class="card-head">
+        <h2 class="card-title">Admin Control Panel (Start / End / Delete)</h2>
+        <button class="pill-btn" onclick="adminClearAll()" style="color:#b91c1c; border-color:#fecaca;">Reset All Sessions</button>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+        <input id="admNewId" type="text" placeholder="HFC ID (e.g. HFC-1050)" style="flex:1; min-width:150px;" />
+        <input id="admNewName" type="text" placeholder="Full Name" style="flex:2; min-width:180px;" />
+        <button class="btn btn-emerald" style="width:auto;" onclick="adminAction('start')">Start Candidate</button>
+      </div>
+      <div class="table-wrap">
+        <table class="board-table">
+          <thead>
+            <tr><th>HFC ID</th><th>Name</th><th>Set</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adminBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 </main>
 
 <script>
@@ -575,11 +613,22 @@
     .then(d => { primaryHashes = d; })
     .catch(() => {});
 
+  const STORAGE_KEY = "hfc_exam_session_v1";
+  let adminCreds = null;
+
   function switchTab(tab) {
     document.getElementById("tabOverview").classList.toggle("active", tab === "overview");
     document.getElementById("tabRules").classList.toggle("active", tab === "rules");
+    document.getElementById("tabAdmin").classList.toggle("active", tab === "admin");
     document.getElementById("viewOverview").classList.toggle("hidden", tab !== "overview");
     document.getElementById("viewRules").classList.toggle("hidden", tab !== "rules");
+    document.getElementById("viewAdmin").classList.toggle("hidden", tab !== "admin");
+    if (tab === "admin" && adminCreds) renderAdminTable();
+  }
+
+  function clearLocalSession() {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
   }
 
   function showToast(msg) {
@@ -662,6 +711,7 @@
         };
       }
 
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ hfcId: state.hfcId, name: state.name }));
       document.getElementById("checkinForm").classList.add("hidden");
       document.getElementById("activeSessionBox").classList.remove("hidden");
       document.getElementById("setBadge").textContent = "Set " + state.assignedSet;
@@ -1012,6 +1062,93 @@
   refreshBoard();
   setInterval(renderBoard, 1000);
   setInterval(refreshBoard, 25000 + Math.floor(Math.random() * 5000));
+
+  // Auto-resume session on page refresh
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && saved.hfcId && saved.name) {
+      document.getElementById("hfcId").value = saved.hfcId;
+      document.getElementById("fullName").value = saved.name;
+      startExam();
+    }
+  } catch (_) {}
+
+  async function adminLogin() {
+    const u = document.getElementById("admUser").value.trim();
+    const p = document.getElementById("admPass").value;
+    const err = document.getElementById("admError");
+    err.classList.add("hidden");
+    try {
+      if (!isDemoMode()) {
+        const res = await postWithRetry({ action: "adminAction", subAction: "login", adminUser: u, adminPass: p });
+        if (res.status !== "ok") throw new Error(res.message || "Invalid login.");
+      } else if (u !== "towshinst" || p !== "towshin@T") {
+        throw new Error("Invalid admin credentials.");
+      }
+      adminCreds = { u, p };
+      document.getElementById("adminLoginCard").classList.add("hidden");
+      document.getElementById("adminPanelCard").classList.remove("hidden");
+      renderAdminTable();
+      showToast("Admin signed in.");
+    } catch (e) {
+      err.textContent = e.message;
+      err.classList.remove("hidden");
+    }
+  }
+
+  function renderAdminTable() {
+    const tbody = document.getElementById("adminBody");
+    if (!boardData.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center; padding:16px;">No candidates yet.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = boardData.map(c => `
+      <tr>
+        <td class="mono"><strong>${c.hfcId}</strong></td>
+        <td>${c.name}</td>
+        <td class="mono">Set ${c.assignedSet}</td>
+        <td>${c.submitted ? (c.timingStatus || "Submitted") : "Running"}</td>
+        <td style="display:flex; gap:6px;">
+          <button class="pill-btn" onclick="adminAction('end','${c.hfcId}')">End</button>
+          <button class="pill-btn" style="color:#b91c1c;" onclick="adminAction('delete','${c.hfcId}')">Delete</button>
+        </td>
+      </tr>`).join("");
+  }
+
+  async function adminAction(subAction, hfcIdArg) {
+    if (!adminCreds) return;
+    const hfcId = (hfcIdArg || document.getElementById("admNewId").value).trim().toUpperCase();
+    const name = document.getElementById("admNewName").value.trim();
+    if (subAction === "start" && (!hfcId || !name)) { showToast("Enter HFC ID and Name."); return; }
+    if (!isDemoMode()) {
+      const res = await postWithRetry({
+        action: "adminAction", subAction, hfcId, name,
+        adminUser: adminCreds.u, adminPass: adminCreds.p
+      });
+      if (res.status !== "ok") { showToast(res.message || "Error"); return; }
+      await refreshBoard();
+    } else {
+      if (subAction === "start") boardData.unshift({ hfcId, name, assignedSet: deterministicSet(hfcId), startEpochMs: Date.now(), submitted: false });
+      if (subAction === "end") { const x = boardData.find(i => i.hfcId === hfcId); if (x) { x.submitted = true; x.timingStatus = "ENDED_BY_ADMIN"; } }
+      if (subAction === "delete") boardData = boardData.filter(i => i.hfcId !== hfcId);
+      renderBoard();
+    }
+    renderAdminTable();
+    showToast(`Admin ${subAction} done.`);
+  }
+
+  async function adminClearAll() {
+    if (!adminCreds || !confirm("Reset ALL Sessions and Submissions?")) return;
+    if (!isDemoMode()) {
+      await postWithRetry({ action: "adminAction", subAction: "clearAll", adminUser: adminCreds.u, adminPass: adminCreds.p });
+      await refreshBoard();
+    } else {
+      boardData = [];
+      renderBoard();
+    }
+    renderAdminTable();
+    showToast("All sessions cleared.");
+  }
 </script>
 </body>
 </html>
