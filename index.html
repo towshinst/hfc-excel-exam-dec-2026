@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <style>
     :root {
       --canvas: #f3f4f6;
@@ -489,6 +490,7 @@
                 <th>Set</th>
                 <th>Time Running</th>
                 <th>Submit Status</th>
+                <th>Cheat / AI Log</th>
               </tr>
             </thead>
             <tbody id="boardBody"></tbody>
@@ -780,10 +782,18 @@
       const res = await fetch(`./sets/Set_${state.assignedSet}.xlsx`);
       if (!res.ok) throw new Error("Set file not found.");
       const rawBuf = await res.arrayBuffer();
-      const wb = XLSX.read(rawBuf, { type: "array", cellStyles: true });
-      wb.Props = wb.Props || {};
-      wb.Props.Comments = `HFC_ID=${state.hfcId}|SET=${state.assignedSet}`;
-      const outBytes = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+      const zip = await JSZip.loadAsync(rawBuf);
+      const stamp = `HFC_ID=${state.hfcId}|SET=${state.assignedSet}`;
+      if (zip.file("docProps/core.xml")) {
+        let coreXml = await zip.file("docProps/core.xml").async("string");
+        if (/<dc:description>.*?<\/dc:description>/i.test(coreXml)) {
+          coreXml = coreXml.replace(/<dc:description>.*?<\/dc:description>/i, `<dc:description>${stamp}</dc:description>`);
+        } else {
+          coreXml = coreXml.replace(/<\/cp:coreProperties>/i, `<dc:description>${stamp}</dc:description></cp:coreProperties>`);
+        }
+        zip.file("docProps/core.xml", coreXml);
+      }
+      const outBytes = await zip.generateAsync({ type: "arraybuffer", compression: "DEFLATE" });
       const blob = new Blob([outBytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -894,6 +904,56 @@
     });
   }
 
+  async function inspectCheatAndAI(buf) {
+    const logs = [];
+    let ownerId = "";
+    let isFraud = false;
+    try {
+      const zip = await JSZip.loadAsync(buf);
+      if (zip.file("docProps/core.xml")) {
+        const coreXml = await zip.file("docProps/core.xml").async("string");
+        const mId = coreXml.match(/HFC_ID=([^|<]+)/i);
+        if (mId) {
+          ownerId = mId[1].trim().toUpperCase();
+          if (ownerId !== state.hfcId.trim().toUpperCase()) {
+            isFraud = true;
+            logs.push(`EXPELLED (Used ${ownerId}'s sheet)`);
+          }
+        } else {
+          logs.push("AI_SUSPECTED (MissingOriginStamp)");
+        }
+      }
+      if (zip.file("docProps/app.xml")) {
+        const appXml = await zip.file("docProps/app.xml").async("string");
+        const mApp = appXml.match(/<Application>(.*?)<\/Application>/i);
+        const appName = mApp ? mApp[1] : "";
+        if (/openpyxl|xlsxwriter|pandas/i.test(appName)) {
+          logs.push(`AI_SUSPECTED (App=${appName})`);
+        }
+      }
+      const wb = XLSX.read(buf, { type: "array", cellFormula: true });
+      let fCount = 0, uncached = 0;
+      ["1_Data_Clean", "2_TB_Mapping", "3_Aging_TDS", "4_Recon_Challenge"].forEach(sn => {
+        const ws = wb.Sheets[sn];
+        if (!ws) return;
+        Object.keys(ws).forEach(k => {
+          if (k[0] === "!") return;
+          if (ws[k] && ws[k].f) {
+            fCount++;
+            if (ws[k].v === undefined) uncached++;
+          }
+        });
+      });
+      if (fCount >= 5 && !zip.file("xl/calcChain.xml")) logs.push("AI_SUSPECTED (No calcChain)");
+      if (fCount >= 5 && (uncached / fCount) > 0.5) logs.push("AI_SUSPECTED (UncachedFormulas)");
+    } catch (_) {}
+    return {
+      isFraud,
+      fraudReason: isFraud ? `EXPELLED (Used ${ownerId}'s sheet)` : "",
+      cheatLog: logs.length ? logs.join(" | ") : "Clean"
+    };
+  }
+
   async function submitExam() {
     const errBox = document.getElementById("submitError");
     errBox.classList.add("hidden");
@@ -918,13 +978,7 @@
 
     try {
       const buf = await file.arrayBuffer();
-      const wbCheck = XLSX.read(buf, { type: "array" });
-      const meta = String((wbCheck.Props && wbCheck.Props.Comments) || "");
-      const mId = meta.match(/HFC_ID=([^|]+)/i);
-      const ownerId = mId ? mId[1].trim().toUpperCase() : "";
-      const isFraud = Boolean(ownerId && ownerId !== state.hfcId.trim().toUpperCase());
-      const fraudReason = isFraud ? `EXPELLED (Used ${ownerId}'s sheet)` : "";
-
+      const audit = await inspectCheatAndAI(buf);
       const primary = await computePrimaryMarking(buf);
       const b64 = await fileToBase64(file);
       const renamedFile = `${sanitizeFilename(state.hfcId)}_${sanitizeFilename(state.name)}_Set${state.assignedSet}.xlsx`;
@@ -934,7 +988,8 @@
         if (idx >= 0) {
           boardData[idx].submitted = true;
           boardData[idx].elapsedMin = Number(((Date.now() - state.startEpochMs) / 60000).toFixed(1));
-          boardData[idx].timingStatus = isFraud ? fraudReason : "ON_TIME";
+          boardData[idx].timingStatus = audit.isFraud ? audit.fraudReason : "ON_TIME";
+          boardData[idx].cheatLog = audit.cheatLog;
         }
       } else {
         const resData = await postWithRetry({
@@ -946,31 +1001,32 @@
           fileBase64: b64,
           primaryScore: primary.primaryScore,
           filledCells: primary.filledCells,
-          fraudFlag: fraudReason
+          fraudFlag: audit.fraudReason,
+          cheatLog: audit.cheatLog
         });
         if (resData.status !== "ok") throw new Error(resData.message || "Submission failed.");
       }
 
       clearInterval(state.timerHandle);
-      if (isFraud) {
+      if (audit.isFraud) {
         document.getElementById("primaryScoreBig").textContent = "EXPELLED";
         document.getElementById("primaryFill").style.width = "0%";
         document.getElementById("primaryBadge").textContent = "Flagged";
         document.getElementById("primaryBadge").className = "pill-tag expired";
         document.getElementById("primaryNote").textContent =
-          `Marked as ${fraudReason}. File uploaded for disciplinary review.`;
+          `Marked as ${audit.cheatLog}. File uploaded for disciplinary review.`;
       } else {
         document.getElementById("primaryScoreBig").textContent = `${primary.primaryScore} / 50`;
         document.getElementById("primaryFill").style.width = `${Math.min(100, (primary.primaryScore / 50) * 100)}%`;
-        document.getElementById("primaryBadge").textContent = "Provisional";
-        document.getElementById("primaryBadge").className = "pill-tag live";
+        document.getElementById("primaryBadge").textContent = audit.cheatLog === "Clean" ? "Provisional" : "Flagged";
+        document.getElementById("primaryBadge").className = audit.cheatLog === "Clean" ? "pill-tag live" : "pill-tag safety";
         document.getElementById("primaryNote").textContent =
-          `Uploaded ${renamedFile} (${primary.filledCells} cells). Final marks may change after full review.`;
+          `Uploaded ${renamedFile} (${primary.filledCells} cells). Log: ${audit.cheatLog}. Final marks may change after full review.`;
       }
 
       btn.textContent = "Submitted";
       renderBoard();
-      showToast(isFraud ? fraudReason : `Submitted! Primary Mark: ${primary.primaryScore} / 50`);
+      showToast(audit.isFraud ? audit.fraudReason : `Submitted! Primary Mark: ${primary.primaryScore} / 50`);
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
@@ -1011,13 +1067,19 @@
 
     const tbody = document.getElementById("boardBody");
     if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center; padding:20px;">No matching candidates.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center; padding:20px;">No matching candidates.</td></tr>`;
       return;
     }
 
     tbody.innerHTML = filtered.map(c => {
       let timeText = "";
       let statusHtml = "";
+      const logText = c.cheatLog || (c.submitted ? "Clean" : "-");
+      const isCheat = /EXPELLED|AI_SUSPECTED/i.test(logText);
+      const logHtml = logText === "-"
+        ? `<span class="muted">-</span>`
+        : `<span class="status-pill ${isCheat ? "st-expired" : "st-done"}">${logText}</span>`;
+
       if (c.submitted) {
         timeText = c.elapsedMin != null ? `${Number(c.elapsedMin).toFixed(1)} min` : "Done";
         if (String(c.timingStatus || "").startsWith("EXPELLED")) {
@@ -1042,6 +1104,7 @@
           <td class="mono">Set ${c.assignedSet}</td>
           <td class="mono">${timeText}</td>
           <td>${statusHtml}</td>
+          <td>${logHtml}</td>
         </tr>`;
     }).join("");
   }
