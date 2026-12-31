@@ -568,7 +568,12 @@
 
     <section id="adminPanelCard" class="card hidden">
       <div class="card-head">
-        <h2 class="card-title">Admin Control Panel (Start / End / Delete)</h2>
+        <h2 class="card-title">Admin Control Panel (Portal Gate &amp; Sessions)</h2>
+        <span id="adminPortalBadge" class="pill-tag">Portal: CLOSED</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border);">
+        <button class="btn btn-emerald" style="width:auto;" onclick="adminPortalGate('openPortal')">Start Assessment Portal</button>
+        <button class="btn" style="width:auto; background:#b45309;" onclick="adminPortalGate('closePortal')">Close Final Submission</button>
         <button class="pill-btn" onclick="adminClearAll()" style="color:#b91c1c; border-color:#fecaca;">Reset All Sessions</button>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
@@ -1117,6 +1122,12 @@
       if (data.status === "ok" && Array.isArray(data.candidates)) {
         serverOffsetMs = (data.serverNowMs || Date.now()) - Date.now();
         boardData = data.candidates;
+        const pStatus = data.portalStatus || "CLOSED";
+        const badge = document.getElementById("adminPortalBadge");
+        if (badge) {
+          badge.textContent = "Portal: " + pStatus;
+          badge.className = pStatus === "OPEN" ? "pill-tag live" : "pill-tag expired";
+        }
         renderBoard();
       }
     } catch (_) {}
@@ -1200,8 +1211,20 @@
     showToast(`Admin ${subAction} done.`);
   }
 
+  async function adminPortalGate(subAction) {
+    if (!adminCreds) return;
+    if (!isDemoMode()) {
+      const res = await postWithRetry({
+        action: "adminAction", subAction, adminUser: adminCreds.u, adminPass: adminCreds.p
+      });
+      if (res.status !== "ok") { showToast(res.message || "Error"); return; }
+      await refreshBoard();
+    }
+    showToast(subAction === "openPortal" ? "Assessment Portal OPENED." : "Final Submissions CLOSED.");
+  }
+
   async function adminClearAll() {
-    if (!adminCreds || !confirm("Reset ALL Sessions and Submissions?")) return;
+    if (!adminCreds || !confirm("Reset ALL Sessions and Submissions and close portal?")) return;
     if (!isDemoMode()) {
       await postWithRetry({ action: "adminAction", subAction: "clearAll", adminUser: adminCreds.u, adminPass: adminCreds.p });
       await refreshBoard();
@@ -1210,7 +1233,7 @@
       renderBoard();
     }
     renderAdminTable();
-    showToast("All sessions cleared.");
+    showToast("All sessions reset & portal closed.");
   }
 </script>
 </body>
