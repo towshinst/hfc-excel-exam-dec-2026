@@ -334,7 +334,7 @@
         </div>
         <div class="hero-chips">
           <span class="hero-chip">30 Min + 5 Min Safety</span>
-          <span class="hero-chip">50.00 Marks Total</span>
+          <span class="hero-chip">60.00 Marks Total</span>
           <span class="hero-chip">15 Randomized Sets</span>
         </div>
       </div>
@@ -442,7 +442,7 @@
           <h2 class="card-title">Primary Marking</h2>
           <span id="primaryBadge" class="pill-tag">Pending Upload</span>
         </div>
-        <div id="primaryScoreBig" class="timer-big">-- / 50.00</div>
+        <div id="primaryScoreBig" class="timer-big">-- / 60.00</div>
         <div class="hatched-bar">
           <div id="primaryFill" class="hatched-fill" style="width: 0%;"></div>
         </div>
@@ -490,7 +490,7 @@
       <section class="card">
         <div class="card-head">
           <h2 class="card-title">Workbook Tasks &amp; Upload</h2>
-          <span id="sheetCountTag" class="pill-tag">0 / 5 Sheets</span>
+          <span id="sheetCountTag" class="pill-tag">0 / 6 Sheets</span>
         </div>
 
         <div id="taskList">
@@ -512,6 +512,10 @@
           </div>
           <div class="task-item" data-sheet="4_Recon_Challenge">
             <div><div class="task-name">4_Recon_Challenge</div><div class="task-sub">Bank Recon &amp; Weekend Test (8.00 Marks)</div></div>
+            <div class="task-check"></div>
+          </div>
+          <div class="task-item" data-sheet="5_Payroll_Schedule">
+            <div><div class="task-name">5_Payroll_Schedule</div><div class="task-sub">Payroll &amp; Overtime (10.00 Marks)</div></div>
             <div class="task-check"></div>
           </div>
         </div>
@@ -928,6 +932,8 @@
     ["A","B","C"].forEach(c => { for (let r = 6; r <= 20; r++) pushCell("4_Recon_Challenge", c, r); });
     ["F","G","H"].forEach(c => { for (let r = 6; r <= 16; r++) pushCell("4_Recon_Challenge", c, r); });
     ["A","B","C","D"].forEach(c => { for (let r = 24; r <= 48; r++) pushCell("4_Recon_Challenge", c, r); });
+    ["A","B","C","D","E"].forEach(c => { for (let r = 6; r <= 20; r++) pushCell("5_Payroll_Schedule", c, r); });
+    for (let r = 6; r <= 10; r++) pushCell("5_Payroll_Schedule", "J", r);
     return await sha256Hex(parts.join("\n"), 24);
   }
 
@@ -939,7 +945,7 @@
 
     const setInfo = primaryHashes ? primaryHashes[state.assignedSet] : null;
     const setCells = setInfo ? setInfo.cells : null;
-    const allSheets = ["0_PartA_Formulas", "1_Data_Clean", "2_TB_Mapping", "3_Aging_TDS", "4_Recon_Challenge"];
+    const allSheets = ["0_PartA_Formulas", "1_Data_Clean", "2_TB_Mapping", "3_Aging_TDS", "4_Recon_Challenge", "5_Payroll_Schedule"];
     const sheetDoneMap = {};
 
     for (const sname of allSheets) {
@@ -971,7 +977,7 @@
       el.querySelector(".task-check").textContent = done ? "✓" : "";
       if (done) completedSheets++;
     });
-    document.getElementById("sheetCountTag").textContent = `${completedSheets} / 5 Sheets`;
+    document.getElementById("sheetCountTag").textContent = `${completedSheets} / 6 Sheets`;
 
     return { primaryScore: Number(score.toFixed(2)), filledCells: totalFilled };
   }
@@ -1108,8 +1114,8 @@
         document.getElementById("primaryBadge").className = "pill-tag expired";
         document.getElementById("primaryNote").textContent = `Marked as ${audit.cheatLog}.`;
       } else {
-        scoreEl.textContent = `${primary.primaryScore.toFixed(2)} / 50.00`;
-        document.getElementById("primaryFill").style.width = `${Math.min(100, (primary.primaryScore / 50) * 100)}%`;
+        scoreEl.textContent = `${primary.primaryScore.toFixed(2)} / 60.00`;
+        document.getElementById("primaryFill").style.width = `${Math.min(100, (primary.primaryScore / 60) * 100)}%`;
         document.getElementById("primaryBadge").textContent = audit.cheatLog === "Clean" ? "Provisional" : "Flagged";
         document.getElementById("primaryBadge").className = audit.cheatLog === "Clean" ? "pill-tag live" : "pill-tag safety";
         document.getElementById("primaryNote").textContent =
@@ -1120,7 +1126,7 @@
       btn.classList.remove("shimmer-loading");
       btn.textContent = "Submitted";
       await refreshBoard();
-      showToast(audit.isFraud ? audit.fraudReason : `Submitted! Primary Mark: ${primary.primaryScore.toFixed(2)} / 50.00`);
+      showToast(audit.isFraud ? audit.fraudReason : `Submitted! Primary Mark: ${primary.primaryScore.toFixed(2)} / 60.00`);
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
